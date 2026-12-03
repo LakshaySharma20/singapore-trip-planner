@@ -1,0 +1,3848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <title>Singapore Honeymoon Edit — March 2027</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet.js CSS (Non-blocking JS loaded asynchronously below) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ivory: '#FAF7F2',
+              champagne: '#F3ECE1',
+              borderWarm: '#E6DDD0',
+              charcoal: '#2A2623',
+              taupe: '#6E655F',
+              dustyRose: '#C98A8B',
+              dustyRoseDark: '#B37273',
+              mutedBlush: '#E8C7C8',
+              sage: '#7D9B8A',
+              antiqueGold: '#B8965A',
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'Georgia', 'serif'],
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            },
+          },
+        },
+      };
+    }
+  </script>
+
+  <style>
+    :root {
+      --ivory: #FAF7F2;
+      --champagne: #F3ECE1;
+      --border-warm: #E6DDD0;
+      --charcoal: #2A2623;
+      --taupe: #6E655F;
+      --dusty-rose: #C98A8B;
+      --sage: #7D9B8A;
+      --antique-gold: #B8965A;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .card-img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .activity-card:hover .card-img {
+      transform: scale(1.04);
+    }
+
+    /* Editorial Leaflet Popup & Keyless OpenStreetMap Filter */
+    .leaflet-popup-content-wrapper {
+      background: #FAF7F2;
+      color: #2A2623;
+      border: 1px solid #E6DDD0;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(42, 38, 35, 0.14);
+      font-family: 'Inter', sans-serif;
+    }
+    .leaflet-popup-tip {
+      background: #FAF7F2;
+      border: 1px solid #E6DDD0;
+    }
+    .custom-map-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      border: 2.5px solid #FAF7F2;
+      box-shadow: 0 3px 10px rgba(42, 38, 35, 0.28);
+      transition: transform 0.2s ease;
+    }
+    .custom-map-pin:hover {
+      transform: scale(1.22);
+    }
+    .leaflet-tile-pane {
+      filter: sepia(0.18) saturate(0.82) brightness(1.03) contrast(0.95);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        padding-bottom: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#FAF7F2] text-[#2A2623] pb-28">
+
+  <!-- Editorial Header -->
+  <header class="pt-9 pb-7 px-4 sm:px-8 max-w-7xl mx-auto border-b border-[#E6DDD0]">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-3.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3ECE1] border border-[#E6DDD0] text-xs uppercase tracking-[0.16em] text-[#6E655F] font-medium">
+            <span>March 2027 Honeymoon Edit</span>
+            <span class="text-[#C98A8B]">•</span>
+            <span>88 Curated Experiences</span>
+          </div>
+
+          <!-- Shared State & Live Sync Pill -->
+          <button
+            onclick="openShareModal()"
+            id="syncStatusBadge"
+            title="Configure live sync or share stateful link"
+            class="no-print inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E6DDD0] text-xs font-medium text-[#6E655F] hover:border-[#C98A8B] transition-colors"
+          >
+            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-[#7D9B8A]"></span>
+            <span id="syncStatusText">Shared State Ready</span>
+          </button>
+
+          <button
+            onclick="openShareModal()"
+            class="no-print inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#E6DDD0] text-xs text-[#6E655F] hover:border-[#C98A8B] transition-colors"
+          >
+            <span>Room:</span>
+            <strong id="headerRoomCode" class="font-mono text-[#2A2623]">LAKSHAY-PARI-2027</strong>
+          </button>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl font-medium tracking-tight text-[#2A2623] leading-[1.15]">
+          Singapore Honeymoon <span class="italic font-normal text-[#C98A8B]">Edit</span>
+        </h1>
+        <p class="mt-2.5 text-sm sm:text-base text-[#6E655F] max-w-2xl leading-relaxed">
+          Your shared couple’s guide across Singapore’s seven districts. Everyone with the link views and updates the exact same shortlist, notes, and live budget in real time.
+        </p>
+
+        <!-- Primary Navigation Mode Switcher: Explore All vs Final Shortlist & Cost Summary -->
+        <div class="no-print mt-5 flex flex-wrap items-center gap-2.5">
+          <button
+            id="navExploreBtn"
+            onclick="switchMainView('explore')"
+            class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-[#2A2623] text-[#FAF7F2] shadow-sm flex items-center gap-2"
+          >
+            <span>Explore All (88)</span>
+          </button>
+
+          <button
+            id="navFinalBtn"
+            onclick="switchMainView('final')"
+            class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-[#F3ECE1] text-[#2A2623] border border-[#E6DDD0] hover:border-[#C98A8B] flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-[#C98A8B]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span>Final Shortlist &amp; Cost Summary (<span id="navShortlistCount">0</span>)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Executive Live Summary Pill -->
+      <div class="bg-[#F3ECE1] border border-[#E6DDD0] rounded-3xl p-4 sm:p-5 flex flex-wrap items-center gap-5 shadow-[0_4px_20px_rgba(42,38,35,0.03)]">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-[#6E655F] font-medium">Shortlisted</p>
+          <p class="font-serif text-xl sm:text-2xl font-semibold text-[#2A2623] mt-0.5">
+            <span id="mustDoCount">0</span> <span class="text-xs font-sans font-normal text-[#7D9B8A]">Must Do</span>
+            <span class="mx-1.5 text-[#E6DDD0]">|</span>
+            <span id="maybeCount">0</span> <span class="text-xs font-sans font-normal text-[#6E655F]">Maybe</span>
+          </p>
+        </div>
+
+        <div class="h-9 w-px bg-[#E6DDD0] hidden sm:block"></div>
+
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-[#6E655F] font-medium">Est. Total (2 Adults)</p>
+          <p class="font-serif text-xl sm:text-2xl font-semibold text-[#2A2623] mt-0.5">
+            <span id="totalSgd">S$0</span>
+            <span id="totalInr" class="block sm:inline text-xs font-sans font-normal text-[#6E655F] sm:ml-1">(₹0)</span>
+          </p>
+        </div>
+
+        <div class="no-print flex items-center gap-2 ml-auto lg:ml-1">
+          <button
+            onclick="openShareModal()"
+            class="px-4 py-2.5 rounded-xl text-xs font-medium bg-[#C98A8B] hover:bg-[#B37273] text-white shadow-sm transition-all flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>Share / Sync</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       VIEW 1: EXPLORE ALL EXPERIENCES (Default View)
+       ========================================================================= -->
+  <div id="exploreView">
+    <!-- NON-STICKY Filter & Search Controls -->
+    <section class="bg-[#FAF7F2] border-b border-[#E6DDD0] py-5 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto space-y-3.5">
+        <!-- Area Filter Tabs -->
+        <div id="areaTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated synchronously on load -->
+        </div>
+
+        <!-- Search + Smart Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <div class="sm:col-span-5 relative">
+            <svg class="w-4 h-4 text-[#6E655F] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search 88 experiences, beaches, food, notes..."
+              oninput="handleFilterChange()"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#E6DDD0] text-sm text-[#2A2623] placeholder:text-[#6E655F]/70 focus:outline-none focus:border-[#C98A8B] transition-colors"
+            />
+          </div>
+
+          <div class="sm:col-span-3">
+            <select id="honeymoonFilter" onchange="handleFilterChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E6DDD0] text-sm text-[#2A2623] focus:outline-none focus:border-[#C98A8B]">
+              <option value="all">Honeymoon Rating: All</option>
+              <option value="5">5/5 — Romantic Must-Do</option>
+              <option value="4.5">4.5/5 &amp; Above — Dreamy</option>
+              <option value="4">4/5 &amp; Above — Great for Couples</option>
+              <option value="3">3/5 &amp; Above — Fun &amp; Active</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <select id="crowdFilter" onchange="handleFilterChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E6DDD0] text-sm text-[#2A2623] focus:outline-none focus:border-[#C98A8B]">
+              <option value="all">Crowd Level: All</option>
+              <option value="Low">Low (Intimate)</option>
+              <option value="Moderate">Moderate</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <select id="priorityFilter" onchange="handleFilterChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E6DDD0] text-sm text-[#2A2623] focus:outline-none focus:border-[#C98A8B]">
+              <option value="all">Status: All</option>
+              <option value="Must Do">Must Do</option>
+              <option value="Maybe">Maybe</option>
+              <option value="Skip">Skip</option>
+              <option value="Unrated">Unrated</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Interactive District Map Panel -->
+    <section id="mapSection" class="max-w-7xl mx-auto px-4 sm:px-8 pt-6">
+      <div class="bg-[#F3ECE1]/80 border border-[#E6DDD0] rounded-3xl overflow-hidden shadow-[0_4px_20px_rgba(42,38,35,0.03)]">
+        <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E6DDD0] bg-[#F3ECE1]">
+          <div class="flex items-center gap-2.5">
+            <span id="mapZoneDot" class="w-3 h-3 rounded-full bg-[#C98A8B] shrink-0"></span>
+            <div>
+              <h2 class="font-serif text-base sm:text-lg font-medium text-[#2A2623] leading-tight">
+                Interactive District Map — <span id="mapAreaTitle" class="text-[#B37273]">All Singapore</span>
+              </h2>
+              <p class="text-[11px] text-[#6E655F]">Click any pin to preview details &amp; jump to its card, or tap “Locate on Map” on any experience card below.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="toggleMapMode()" id="toggleMapModeBtn" class="px-3 py-1.5 rounded-full bg-white border border-[#E6DDD0] text-xs font-medium text-[#2A2623] hover:bg-[#FAF7F2] transition-colors">
+              Street Map View
+            </button>
+            <button onclick="resetMapZoom()" class="px-3 py-1.5 rounded-full bg-white border border-[#E6DDD0] text-xs font-medium text-[#2A2623] hover:bg-[#FAF7F2] transition-colors">
+              Fit Zone Bounds
+            </button>
+            <button id="toggleMapBtn" onclick="toggleMapVisibility()" class="px-3.5 py-1.5 rounded-full bg-[#2A2623] text-[#FAF7F2] text-xs font-medium hover:bg-[#2A2623]/90 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#C98A8B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+              <span id="toggleMapLabel">Hide Map</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="mapWrapper" class="relative transition-all duration-300">
+          <div id="singaporeMap" class="hidden w-full h-[310px] z-10 bg-[#EAE4D7]"></div>
+          <div id="svgFallbackMap" class="w-full h-[310px] bg-[#EFE9DD] relative overflow-hidden"></div>
+          <div id="mapLegend" class="px-4 py-2.5 bg-[#FAF7F2]/95 border-t border-[#E6DDD0] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-[#6E655F]">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Experiences Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-8 pt-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-6 text-xs text-[#6E655F]">
+        <p>Showing <strong id="visibleCount" class="text-[#2A2623] font-semibold">88</strong> curated experiences across Singapore</p>
+        <div class="flex items-center gap-4">
+          <button onclick="resetFilters()" class="underline hover:text-[#2A2623] transition-colors">Reset Filters</button>
+          <button onclick="openImportModal()" class="underline hover:text-[#2A2623] transition-colors">Load Sync Code</button>
+        </div>
+      </div>
+
+      <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Rendered synchronously via JS -->
+      </div>
+
+      <div id="emptyState" class="hidden text-center py-20 px-4 bg-[#F3ECE1]/60 rounded-3xl border border-[#E6DDD0]">
+        <p class="font-serif text-2xl text-[#2A2623]">No matching experiences found</p>
+        <p class="text-sm text-[#6E655F] mt-2 max-w-md mx-auto">Try adjusting your area tab, crowd filter, or search term to explore more options.</p>
+        <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-[#C98A8B] text-white text-xs font-medium hover:bg-[#B37273] transition-colors">
+          Show All 88 Experiences
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 2: FINAL SHORTLIST & COST SUMMARY (Dedicated Executive View)
+       ========================================================================= -->
+  <section id="finalShortlistView" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-8 space-y-8">
+    <!-- Top Banner & Export Controls -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#E6DDD0]">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.18em] text-[#B8965A] font-semibold">Curated Honeymoon Itinerary</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-medium text-[#2A2623] mt-1">
+          Final Shortlist <span class="italic font-normal text-[#C98A8B]">&amp;</span> Cost Summary
+        </h2>
+        <p class="text-xs sm:text-sm text-[#6E655F] mt-1">
+          Live breakdown of all hearted, Must Do, and Maybe experiences (1 SGD ≈ ₹71.86 • Target Honeymoon Budget: ₹4,00,000 / ~S$5,566).
+        </p>
+      </div>
+
+      <div class="no-print flex flex-wrap items-center gap-2.5">
+        <button
+          onclick="copyCleanItineraryBreakdown()"
+          class="px-4 py-2.5 rounded-xl bg-[#2A2623] text-[#FAF7F2] text-xs font-medium hover:bg-[#2A2623]/90 transition-colors flex items-center gap-1.5 shadow-xs"
+        >
+          <svg class="w-4 h-4 text-[#E8C7C8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span>Copy Clean Itinerary &amp; Cost Breakdown</span>
+        </button>
+
+        <button
+          onclick="window.print()"
+          class="px-4 py-2.5 rounded-xl bg-white border border-[#E6DDD0] text-[#2A2623] text-xs font-medium hover:bg-[#F3ECE1] transition-colors flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4 text-[#6E655F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print / Save as PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Executive Summary Metric Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Metric 1: Shortlisted Count -->
+      <div class="bg-white border border-[#E6DDD0] rounded-3xl p-5 shadow-[0_4px_20px_rgba(42,38,35,0.03)]">
+        <span class="text-[11px] uppercase tracking-wider text-[#6E655F] font-medium">Total Shortlisted</span>
+        <p id="finalTotalItems" class="font-serif text-3xl font-semibold text-[#2A2623] mt-1.5">0</p>
+        <p id="finalCountBreakdown" class="text-xs text-[#6E655F] mt-2">0 Must Do • 0 Maybe • 0 Hearted</p>
+      </div>
+
+      <!-- Metric 2: Total Estimated Cost (2 Adults) -->
+      <div class="bg-[#F3ECE1] border border-[#E6DDD0] rounded-3xl p-5 shadow-[0_4px_20px_rgba(42,38,35,0.03)]">
+        <span class="text-[11px] uppercase tracking-wider text-[#6E655F] font-medium">Total Estimated Cost (2 Adults)</span>
+        <p id="finalCoupleSgd" class="font-serif text-3xl font-semibold text-[#2A2623] mt-1.5">S$0</p>
+        <p id="finalCoupleInr" class="text-xs font-medium text-[#B37273] mt-2">≈ ₹0 total for couple</p>
+      </div>
+
+      <!-- Metric 3: Per-Person Estimated Cost -->
+      <div class="bg-white border border-[#E6DDD0] rounded-3xl p-5 shadow-[0_4px_20px_rgba(42,38,35,0.03)]">
+        <span class="text-[11px] uppercase tracking-wider text-[#6E655F] font-medium">Per-Person Estimated Cost</span>
+        <p id="finalPerPersonSgd" class="font-serif text-3xl font-semibold text-[#2A2623] mt-1.5">S$0</p>
+        <p id="finalPerPersonInr" class="text-xs text-[#6E655F] mt-2">≈ ₹0 per adult</p>
+      </div>
+
+      <!-- Metric 4: Budget Comparison vs ₹4,00,000 -->
+      <div class="bg-white border border-[#E6DDD0] rounded-3xl p-5 shadow-[0_4px_20px_rgba(42,38,35,0.03)]">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] uppercase tracking-wider text-[#6E655F] font-medium">Honeymoon Budget Check</span>
+          <span id="budgetPercentBadge" class="text-[11px] font-semibold text-[#7D9B8A]">0%</span>
+        </div>
+        <p id="budgetRemainingText" class="font-serif text-xl sm:text-2xl font-semibold text-[#2A2623] mt-1.5">₹4,00,000 left</p>
+        <div class="w-full h-2 bg-[#F3ECE1] rounded-full overflow-hidden mt-2.5">
+          <div id="budgetProgressBar" class="h-full bg-[#7D9B8A] rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p class="text-[11px] text-[#6E655F] mt-1.5">vs. ₹4,00,000 (~S$5,566) total trip budget</p>
+      </div>
+    </div>
+
+    <!-- Grouping Toggle & Filter Bar -->
+    <div class="no-print flex flex-wrap items-center justify-between gap-3 bg-[#F3ECE1]/70 px-5 py-3.5 rounded-2xl border border-[#E6DDD0]">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-medium text-[#6E655F]">Organize Shortlist:</span>
+        <button
+          id="groupByAreaBtn"
+          onclick="setShortlistGrouping('area')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-[#2A2623] text-[#FAF7F2]"
+        >
+          Grouped by Area
+        </button>
+        <button
+          id="groupByPriorityBtn"
+          onclick="setShortlistGrouping('priority')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-[#6E655F] border border-[#E6DDD0] hover:text-[#2A2623]"
+        >
+          Grouped by Priority: Must Do vs Maybe
+        </button>
+      </div>
+
+      <button onclick="switchMainView('explore')" class="text-xs font-medium text-[#B37273] hover:underline">
+        + Add More Experiences from Explore All
+      </button>
+    </div>
+
+    <!-- Shortlisted Items Grouped Container -->
+    <div id="finalShortlistGroups" class="space-y-8">
+      <!-- Rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- Sleek Floating Bottom Summary Bar -->
+  <div class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-4xl bg-[#2A2623]/95 backdrop-blur-md text-[#FAF7F2] rounded-2xl px-4 sm:px-6 py-3 shadow-2xl border border-[#E6DDD0]/20 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3 sm:gap-5">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#C98A8B]"></span>
+        <span class="text-xs sm:text-sm font-medium">
+          <strong id="floatShortlistCount">0</strong> Shortlisted
+        </span>
+      </div>
+      <span class="text-white/25">|</span>
+      <div class="text-xs sm:text-sm">
+        <span class="text-white/70">2 Adults Est.:</span>
+        <strong id="floatTotalSgd" class="font-serif text-base text-[#E8C7C8] ml-1">S$0</strong>
+        <span id="floatTotalInr" class="text-white/75 text-xs ml-1">(₹0)</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 ml-auto">
+      <button
+        id="floatingViewToggleBtn"
+        onclick="toggleMainView()"
+        class="px-4 py-2 rounded-xl bg-[#C98A8B] hover:bg-[#B37273] text-white text-xs font-medium transition-colors"
+      >
+        View Final Shortlist →
+      </button>
+    </div>
+  </div>
+
+  <!-- Share & Sync Modal -->
+  <div id="shareModal" class="no-print fixed inset-0 z-50 hidden bg-[#2A2623]/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#FAF7F2] border border-[#E6DDD0] rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.16em] text-[#C98A8B] font-semibold">Shared Itinerary &amp; Live Sync</span>
+          <h2 class="font-serif text-2xl font-medium text-[#2A2623] mt-0.5">Share Link &amp; Real-Time Room</h2>
+        </div>
+        <button onclick="closeShareModal()" class="p-2 rounded-full hover:bg-[#F3ECE1] text-[#6E655F] hover:text-[#2A2623]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Instant Stateful Link Sharing (Works Offline / Across Devices without Backend) -->
+      <div class="bg-white p-4 rounded-2xl border border-[#E6DDD0] space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-[#2A2623]">Instant Stateful Share Link</span>
+          <button onclick="copyStatefulUrl()" class="px-3 py-1 rounded-lg bg-[#C98A8B] text-white text-xs font-medium hover:bg-[#B37273]">
+            Copy Link with Selections
+          </button>
+        </div>
+        <p class="text-[11px] text-[#6E655F] leading-relaxed">
+          Encodes all current hearts, statuses, and notes directly into the URL hash (<code class="bg-[#F3ECE1] px-1 rounded">#state=...</code>) so anyone opening the link sees your exact shortlist immediately.
+        </p>
+        <input
+          id="statefulUrlOutput"
+          type="text"
+          readonly
+          class="w-full px-3 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#E6DDD0] text-[11px] font-mono text-[#6E655F]"
+        />
+      </div>
+
+      <!-- Shared Room Code Configuration -->
+      <div class="bg-[#F3ECE1] p-4 rounded-2xl border border-[#E6DDD0] space-y-2.5">
+        <div class="flex items-center justify-between">
+          <label for="roomCodeInput" class="text-xs font-semibold text-[#2A2623]">Live Sync Room Code</label>
+          <span id="modalConnectionPill" class="text-[11px] font-medium text-[#7D9B8A]">● Shared State Ready</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input
+            id="roomCodeInput"
+            type="text"
+            value="LAKSHAY-PARI-2027"
+            placeholder="e.g. LAKSHAY-PARI-2027"
+            class="flex-1 px-3 py-2 rounded-xl bg-white border border-[#E6DDD0] text-xs font-mono uppercase text-[#2A2623] focus:outline-none focus:border-[#C98A8B]"
+          />
+          <button onclick="switchRoomFromModal()" class="px-4 py-2 rounded-xl bg-[#2A2623] text-[#FAF7F2] text-xs font-medium hover:bg-[#2A2623]/90">
+            Join Room
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Self-Hosted Firebase Config Accordion -->
+      <details class="bg-white rounded-2xl border border-[#E6DDD0] p-4">
+        <summary class="text-xs font-semibold text-[#2A2623] cursor-pointer select-none flex items-center justify-between">
+          <span>External Hosting Live Sync (Optional Firebase Web App Config)</span>
+          <span class="text-[11px] font-normal text-[#B37273]">Configure ▾</span>
+        </summary>
+        <div class="mt-3 space-y-2.5 pt-2.5 border-t border-[#E6DDD0]">
+          <p class="text-[11px] text-[#6E655F] leading-relaxed">
+            Paste your free Firebase <code class="bg-[#F3ECE1] px-1 rounded">firebaseConfig</code> JSON below (with Anonymous Auth &amp; Firestore enabled) to sync changes simultaneously across devices on GitHub Pages or Netlify:
+          </p>
+          <textarea
+            id="customFirebaseConfigInput"
+            rows="4"
+            placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'
+            class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E6DDD0] text-[11px] font-mono text-[#2A2623] focus:outline-none focus:border-[#C98A8B]"
+          ></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="clearCustomFirebaseConfig()" class="text-[11px] text-[#6E655F] hover:underline">
+              Reset to Default
+            </button>
+            <button onclick="saveCustomFirebaseConfig()" class="px-3.5 py-1.5 rounded-lg bg-[#7D9B8A] text-white text-xs font-medium hover:opacity-95">
+              Save &amp; Connect Config
+            </button>
+          </div>
+        </div>
+      </details>
+
+      <!-- Readable Summary Preview -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="text-xs font-medium text-[#2A2623]">Formatted Itinerary &amp; Cost Message</label>
+          <button onclick="copyFormattedSummary()" class="text-xs font-medium text-[#B37273] hover:underline">Copy Text</button>
+        </div>
+        <textarea
+          id="shareSummaryText"
+          rows="5"
+          readonly
+          class="w-full p-3.5 rounded-2xl bg-white border border-[#E6DDD0] text-xs text-[#2A2623] leading-relaxed focus:outline-none"
+        ></textarea>
+      </div>
+
+      <!-- Compact Sync Code Box -->
+      <div class="bg-[#F3ECE1]/60 p-3.5 rounded-2xl border border-[#E6DDD0] space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-[#2A2623]">Compact Sync Code</span>
+          <div class="flex items-center gap-2">
+            <button onclick="openImportModal(); closeShareModal();" class="text-[11px] font-medium text-[#6E655F] hover:text-[#2A2623] underline">
+              Load Code
+            </button>
+            <button onclick="copySyncCode()" class="px-2.5 py-1 rounded-lg bg-white border border-[#E6DDD0] text-[#2A2623] text-[11px] font-medium hover:bg-[#FAF7F2]">
+              Copy Code
+            </button>
+          </div>
+        </div>
+        <input
+          id="syncCodeOutput"
+          type="text"
+          readonly
+          class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#E6DDD0] text-[11px] font-mono text-[#6E655F]"
+        />
+      </div>
+
+      <div class="flex items-center justify-end pt-1">
+        <button onclick="closeShareModal()" class="px-5 py-2.5 rounded-xl bg-[#2A2623] text-white text-xs font-medium hover:bg-[#2A2623]/90">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Partner Code Modal -->
+  <div id="importModal" class="no-print fixed inset-0 z-50 hidden bg-[#2A2623]/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#FAF7F2] border border-[#E6DDD0] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.16em] text-[#7D9B8A] font-semibold">Merge Selections</span>
+          <h2 class="font-serif text-2xl font-medium text-[#2A2623] mt-0.5">Load Sync Code</h2>
+        </div>
+        <button onclick="closeImportModal()" class="p-2 rounded-full hover:bg-[#F3ECE1] text-[#6E655F]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-xs text-[#6E655F] leading-relaxed">
+        Paste a Sync Code below to load existing selections, statuses, and notes immediately.
+      </p>
+      <textarea
+        id="importCodeInput"
+        rows="4"
+        placeholder="Paste sync code here..."
+        class="w-full p-3 rounded-2xl bg-white border border-[#E6DDD0] text-xs font-mono text-[#2A2623] focus:outline-none focus:border-[#C98A8B]"
+      ></textarea>
+      <div class="flex items-center justify-end gap-2.5">
+        <button onclick="closeImportModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-[#6E655F] hover:bg-[#F3ECE1]">Cancel</button>
+        <button onclick="applySyncCode()" class="px-5 py-2 rounded-xl bg-[#7D9B8A] text-white text-xs font-medium hover:opacity-95">
+          Apply Shortlist
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#2A2623] text-[#FAF7F2] text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Saved to shared shortlist
+  </div>
+
+  <!-- Synchronous Core Application Logic -->
+  <script>
+    const SGD_TO_INR = 71.86;
+    const TARGET_BUDGET_INR = 400000;
+    const STORAGE_KEY = 'sg_honeymoon_shared_v1';
+    const ROOM_STORAGE_KEY = 'sg_honeymoon_room_code_v2';
+    const CUSTOM_FB_STORAGE_KEY = 'sg_honeymoon_custom_fb_config_v2';
+
+    const AREAS = [
+      'All Areas',
+      'Marina Bay',
+      'Sentosa',
+      'Heritage & Culture',
+      'Orchard & Central',
+      'Mandai & Nature',
+      'East & Changi',
+      'Dining & Romance',
+    ];
+
+    const AREA_META = {
+      'All Areas': { short: 'All Areas', color: '#C98A8B' },
+      'Marina Bay': { short: 'Marina Bay', color: '#B37273' },
+      'Sentosa': { short: 'Sentosa', color: '#5E8B9E' },
+      'Heritage & Culture': { short: 'Heritage & Culture', color: '#C4845C' },
+      'Orchard & Central': { short: 'Orchard & Central', color: '#8F7BA8' },
+      'Mandai & Nature': { short: 'Mandai & Nature', color: '#6E917B' },
+      'East & Changi': { short: 'East & Changi', color: '#6489A6' },
+      'Dining & Romance': { short: 'Dining & Romance', color: '#B8965A' },
+    };
+
+    function makeSvgArt(bg1, bg2, accent, label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="620" cy="120" r="85" fill="${accent}" opacity="0.22"/><path d="M0 370 Q220 300 430 365 T800 340 L800 500 L0 500 Z" fill="${accent}" opacity="0.28"/><text x="40" y="455" font-family="Georgia,serif" font-size="24" fill="#2A2623" opacity="0.55">${label}</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const FALLBACK_ART = {
+      MarinaBay: makeSvgArt('#F3ECE1', '#E2D5C5', '#C98A8B', 'Marina Bay Waterfront'),
+      Sentosa: makeSvgArt('#E6EFF2', '#D4E4E8', '#5E8B9E', 'Sentosa Island Coast'),
+      Heritage: makeSvgArt('#F5EAE1', '#E8D5C5', '#C4845C', 'Singapore Heritage Quarter'),
+      Orchard: makeSvgArt('#EFEBF4', '#DFD7E8', '#8F7BA8', 'Orchard & Central'),
+      Nature: makeSvgArt('#E8F0EB', '#D5E3DA', '#6E917B', 'Singapore Nature Reserve'),
+      EastChangi: makeSvgArt('#E7EEF4', '#D4E1EC', '#6489A6', 'East Coast & Changi'),
+      Romance: makeSvgArt('#F6E8EA', '#E9D3D6', '#B8965A', 'Romantic Singapore'),
+    };
+
+    const IMG = {
+      supertrees: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80',
+      cloudForest: 'https://images.unsplash.com/photo-1506351421178-63b52a2d2562?auto=format&fit=crop&w=900&q=80',
+      flowerDome: 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=900&q=80',
+      mbsSkyline: 'https://images.unsplash.com/photo-1565967511849-76a60a516170?auto=format&fit=crop&w=900&q=80',
+      merlionBay: 'https://images.unsplash.com/photo-1508964942454-1a56651d54ac?auto=format&fit=crop&w=900&q=80',
+      artScience: 'https://images.unsplash.com/photo-1555217851-6141535bd771?auto=format&fit=crop&w=900&q=80',
+      flyer: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80',
+      esplanade: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80',
+      hawkerFood: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80',
+      themePark: 'https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?auto=format&fit=crop&w=900&q=80',
+      oceanarium: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80',
+      cableCar: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=80',
+      beach: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+      tropicalCoast: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80',
+      adventure: 'https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=900&q=80',
+      fortForest: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80',
+      chinatown: 'https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=900&q=80',
+      kampongGlam: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80',
+      littleIndia: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80',
+      coffeeToast: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+      orchard: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80',
+      riverQuay: 'https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=900&q=80',
+      dining: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80',
+      rainforest: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80',
+      botanic: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80',
+      islandWetland: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
+      wildlifeNight: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
+      birdsZoo: 'https://images.unsplash.com/photo-1452570053594-1b985d6ea890?auto=format&fit=crop&w=900&q=80',
+      jewel: 'https://images.unsplash.com/photo-1582650625119-3a31f8fa2699?auto=format&fit=crop&w=900&q=80',
+      yacht: 'https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?auto=format&fit=crop&w=900&q=80',
+      cocktails: 'https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=80',
+      spa: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80',
+      couplePhoto: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80',
+    };
+
+    // Complete 88-Item Singapore Honeymoon Catalog
+    const EXPERIENCES = [
+      // 1. MARINA BAY (16 items)
+      {
+        id: 'gardens-by-the-bay',
+        area: 'Marina Bay',
+        category: 'Iconic Gardens',
+        lat: 1.2816,
+        lng: 103.8636,
+        title: 'Gardens by the Bay',
+        description: 'Wander through 101 hectares of futuristic waterfront gardens, lakeside dragonflies, heritage gardens, and towering vertical Supertrees.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 5,
+        honeymoonNote: 'Dreamy golden-hour strolls along the Dragonfly Lake boardwalk.',
+        crowdLevel: 'High',
+        bestTime: '5:30 PM – 8:30 PM',
+        image: IMG.supertrees,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'cloud-forest',
+        area: 'Marina Bay',
+        category: 'Conservatory',
+        lat: 1.2839,
+        lng: 103.8657,
+        title: 'Cloud Forest',
+        description: 'Step into a cool, misty tropical mountain dome crowned by a 35-metre indoor waterfall and aerial Cloud Walk.',
+        costDisplay: 'S$32',
+        minSgd: 32,
+        maxSgd: 32,
+        honeymoonRating: 5,
+        honeymoonNote: 'Lush, air-conditioned mist walkways make for ethereal couple photos.',
+        crowdLevel: 'High',
+        bestTime: '9:00 AM opening or 6:00 PM dusk',
+        image: IMG.cloudForest,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'flower-dome',
+        area: 'Marina Bay',
+        category: 'Conservatory',
+        lat: 1.2846,
+        lng: 103.8647,
+        title: 'Flower Dome',
+        description: 'Explore the world’s largest glass greenhouse showcasing Mediterranean olive groves, baobabs, and seasonal March floral displays.',
+        costDisplay: 'S$27',
+        minSgd: 27,
+        maxSgd: 27,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'March features vibrant spring tulip & sakura-inspired floral installations.',
+        crowdLevel: 'Moderate',
+        bestTime: '9:30 AM – 11:30 AM',
+        image: IMG.flowerDome,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'supertree-grove-light-show',
+        area: 'Marina Bay',
+        category: 'Night Spectacle',
+        lat: 1.2819,
+        lng: 103.8639,
+        title: 'Supertree Grove Light Show',
+        description: 'Lie back beneath towering illuminated Supertrees as dazzling lights dance in choreographed harmony to orchestral music.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 5,
+        honeymoonNote: 'Pure romance—watch the 7:45 PM Garden Rhapsody show together.',
+        crowdLevel: 'High',
+        bestTime: '7:45 PM or 8:45 PM nightly',
+        image: IMG.supertrees,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'ocbc-skyway',
+        area: 'Marina Bay',
+        category: 'Aerial Walkway',
+        lat: 1.2821,
+        lng: 103.8641,
+        title: 'OCBC Skyway',
+        description: 'Walk along a 128-metre aerial suspension bridge suspended 22 metres above the ground between two giant Supertrees.',
+        costDisplay: 'S$14',
+        minSgd: 14,
+        maxSgd: 14,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Stunning sunset perspective overlooking Marina Bay Sands.',
+        crowdLevel: 'High',
+        bestTime: '6:30 PM dusk walk',
+        image: IMG.supertrees,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'mbs-skypark',
+        area: 'Marina Bay',
+        category: 'Skyline Views',
+        lat: 1.2834,
+        lng: 103.8607,
+        title: 'Marina Bay Sands SkyPark',
+        description: 'Ascend 56 storeys to the cantilevered sky deck for uninterrupted 360-degree panoramas of Singapore’s skyline and harbour.',
+        costDisplay: 'S$32',
+        minSgd: 32,
+        maxSgd: 32,
+        honeymoonRating: 5,
+        honeymoonNote: 'Unforgettable sunset-to-night skyline transition from 200 metres up.',
+        crowdLevel: 'High',
+        bestTime: '5:45 PM for sunset & city lights',
+        image: IMG.mbsSkyline,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'merlion-park',
+        area: 'Marina Bay',
+        category: 'Iconic Landmark',
+        lat: 1.2868,
+        lng: 103.8545,
+        title: 'Merlion Park',
+        description: 'Visit Singapore’s beloved half-lion, half-fish waterfront emblem spouting water into Marina Bay opposite Marina Bay Sands.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4,
+        honeymoonNote: 'Classic postcard photo stop—magical when lit up after dark.',
+        crowdLevel: 'High',
+        bestTime: '7:30 AM quiet morning or 9:30 PM',
+        image: IMG.merlionBay,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'helix-bridge',
+        area: 'Marina Bay',
+        category: 'Architecture',
+        lat: 1.2875,
+        lng: 103.8607,
+        title: 'Helix Bridge',
+        description: 'Cross the double-helix stainless steel pedestrian bridge inspired by human DNA, complete with glowing night pods over the bay.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Viewing pods offer intimate vantage points over the water at night.',
+        crowdLevel: 'Moderate',
+        bestTime: '7:30 PM – 10:00 PM',
+        image: IMG.mbsSkyline,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'artscience-museum',
+        area: 'Marina Bay',
+        category: 'Art & Culture',
+        lat: 1.2863,
+        lng: 103.8593,
+        title: 'ArtScience Museum',
+        description: 'Explore immersive digital art installations inside the iconic lotus-shaped museum, highlighted by teamLab’s Future World.',
+        costDisplay: 'S$28',
+        minSgd: 28,
+        maxSgd: 28,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Crystal Universe light room creates ethereal, starry couple portraits.',
+        crowdLevel: 'Moderate',
+        bestTime: '10:30 AM weekday slot',
+        image: IMG.artScience,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'spectra-light-water-show',
+        area: 'Marina Bay',
+        category: 'Night Show',
+        lat: 1.2849,
+        lng: 103.8587,
+        title: 'Spectra Light and Water Show',
+        description: 'Watch a 15-minute outdoor symphony of dancing fountain jets, colourful visual projections, lasers, and mist over Marina Bay.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Easy, romantic post-dinner show right on the Event Plaza waterfront.',
+        crowdLevel: 'High',
+        bestTime: '8:00 PM or 9:00 PM nightly',
+        image: IMG.merlionBay,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'singapore-flyer-sunset',
+        area: 'Marina Bay',
+        category: 'Romantic Sunset',
+        lat: 1.2894,
+        lng: 103.8633,
+        title: 'Singapore Flyer at Sunset',
+        description: 'Elevate your flight at golden hour with a chilled flute of champagne or a private butler-served four-course dinner in the sky.',
+        costDisplay: 'S$40–95',
+        minSgd: 40,
+        maxSgd: 95,
+        honeymoonRating: 5,
+        honeymoonNote: 'Tailor-made for honeymoons—time your boarding for 6:30 PM.',
+        crowdLevel: 'Moderate',
+        bestTime: '6:30 PM sunset rotation',
+        image: IMG.flyer,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'singapore-flyer',
+        area: 'Marina Bay',
+        category: 'Observation Wheel',
+        lat: 1.2893,
+        lng: 103.8631,
+        title: 'Singapore Flyer',
+        description: 'Ride one of Asia’s largest observation wheels at 165 metres high for sweeping views stretching to Malaysia and Indonesia.',
+        costDisplay: 'S$40',
+        minSgd: 40,
+        maxSgd: 40,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Slow, peaceful 30-minute glass capsule rotation above the bay.',
+        crowdLevel: 'Moderate',
+        bestTime: '4:30 PM – 5:30 PM',
+        image: IMG.flyer,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'shoppes-at-mbs',
+        area: 'Marina Bay',
+        category: 'Luxury Shopping',
+        lat: 1.2841,
+        lng: 103.8591,
+        title: 'The Shoppes at Marina Bay Sands',
+        description: 'Stroll through soaring glass-roofed luxury arcades complete with an indoor Sampan canal ride and the dramatic Rain Oculus waterfall.',
+        costDisplay: 'Free entry',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4,
+        honeymoonNote: 'Cool midday escape for window-shopping, pastries, and a Sampan boat ride.',
+        crowdLevel: 'High',
+        bestTime: '1:00 PM – 4:00 PM',
+        image: IMG.orchard,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'marina-bay-promenade',
+        area: 'Marina Bay',
+        category: 'Waterfront Walk',
+        lat: 1.2830,
+        lng: 103.8555,
+        title: 'Marina Bay Waterfront Promenade',
+        description: 'Walk the breezy 3.5 km waterfront loop linking Marina Bay Sands, the Mist Walk, Red Dot Design Museum, and Clifford Pier.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 5,
+        honeymoonNote: 'One of the world’s finest evening hand-in-hand city walks.',
+        crowdLevel: 'Moderate',
+        bestTime: '7:00 PM – 9:30 PM',
+        image: IMG.merlionBay,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'esplanade-theatres',
+        area: 'Marina Bay',
+        category: 'Arts & Views',
+        lat: 1.2898,
+        lng: 103.8556,
+        title: 'Esplanade – Theatres on the Bay',
+        description: 'Admire Singapore’s iconic durian-shaped performing arts centre and head up to its free Roof Terrace for panoramic bay views.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'The Roof Terrace is a quiet, underrated sunset spot away from crowds.',
+        crowdLevel: 'Low',
+        bestTime: '6:00 PM sunset on the Roof Terrace',
+        image: IMG.esplanade,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+      {
+        id: 'satay-by-the-bay',
+        area: 'Marina Bay',
+        category: 'Garden Dining',
+        lat: 1.2819,
+        lng: 103.8686,
+        title: 'Satay by the Bay',
+        description: 'Dine al fresco beside the waterfront gardens on smoky charcoal-grilled satay skewers, grilled stingray, and fresh sugarcane juice.',
+        costDisplay: 'S$18–30',
+        minSgd: 18,
+        maxSgd: 30,
+        honeymoonRating: 4,
+        honeymoonNote: 'Casual, breezy garden dinner right after the Supertree light show.',
+        crowdLevel: 'High',
+        bestTime: '8:15 PM after Garden Rhapsody',
+        image: IMG.hawkerFood,
+        fallback: FALLBACK_ART.MarinaBay,
+      },
+
+      // 2. SENTOSA (15 items)
+      {
+        id: 'universal-studios-singapore',
+        area: 'Sentosa',
+        category: 'Theme Park',
+        lat: 1.2540,
+        lng: 103.8238,
+        title: 'Universal Studios Singapore',
+        description: 'Spend a high-energy theme park day across immersive movie zones, duelling rollercoasters, and 4D attractions.',
+        costDisplay: 'S$83',
+        minSgd: 83,
+        maxSgd: 83,
+        honeymoonRating: 3.5,
+        honeymoonNote: 'Playful theme-park date; add Express Pass if visiting on weekends.',
+        crowdLevel: 'High',
+        bestTime: 'Tuesday–Thursday at 10:00 AM opening',
+        image: IMG.themePark,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'singapore-oceanarium',
+        area: 'Sentosa',
+        category: 'Marine World',
+        lat: 1.2583,
+        lng: 103.8205,
+        title: 'Singapore Oceanarium',
+        description: 'Discover vast underwater habitats and stand beside the towering Open Ocean viewing gallery as manta rays glide serenely past.',
+        costDisplay: 'S$44',
+        minSgd: 44,
+        maxSgd: 44,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Tranquil deep-blue ambiance makes for silhouette couple photos.',
+        crowdLevel: 'High',
+        bestTime: '10:00 AM opening or after 3:30 PM',
+        image: IMG.oceanarium,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'singapore-cable-car',
+        area: 'Sentosa',
+        category: 'Scenic Ride',
+        lat: 1.2673,
+        lng: 103.8226,
+        title: 'Singapore Cable Car',
+        description: 'Glide high above Keppel Harbour, lush rainforest ridges, and Sentosa beaches in a scenic glass cabin.',
+        costDisplay: 'S$35',
+        minSgd: 35,
+        maxSgd: 35,
+        honeymoonRating: 5,
+        honeymoonNote: 'Ride from Mount Faber Peak at sunset for golden harbour views.',
+        crowdLevel: 'Moderate',
+        bestTime: '5:45 PM sunset crossing',
+        image: IMG.cableCar,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'tanjong-beach',
+        area: 'Sentosa',
+        category: 'Secluded Beach',
+        lat: 1.2427,
+        lng: 103.8280,
+        title: 'Tanjong Beach',
+        description: 'Sentosa’s quietest, most secluded crescent of white sand lined with swaying palms and calm turquoise waters.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 5,
+        honeymoonNote: 'The most peaceful, romantic beach cove on Sentosa Island.',
+        crowdLevel: 'Low',
+        bestTime: '4:30 PM – 7:00 PM sunset',
+        image: IMG.beach,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'palawan-beach',
+        area: 'Sentosa',
+        category: 'Beach & Bridge',
+        lat: 1.2494,
+        lng: 103.8218,
+        title: 'Palawan Beach',
+        description: 'Cross the photogenic wooden suspension bridge to the Southernmost Point of Continental Asia overlooking the South China Sea.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Climb the twin timber viewing towers at the Southernmost Point.',
+        crowdLevel: 'Moderate',
+        bestTime: '9:30 AM or 5:30 PM',
+        image: IMG.tropicalCoast,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'siloso-beach',
+        area: 'Sentosa',
+        category: 'Beach Boardwalk',
+        lat: 1.2553,
+        lng: 103.8126,
+        title: 'Siloso Beach',
+        description: 'Sentosa’s lively coastal stretch featuring sunset boardwalks, beachfront cafes, fire shows, and water sports.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4,
+        honeymoonNote: 'Vibrant sunset energy with plenty of casual seaside cocktail spots.',
+        crowdLevel: 'High',
+        bestTime: '5:30 PM – 8:00 PM',
+        image: IMG.beach,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'skyhelix-sentosa',
+        area: 'Sentosa',
+        category: 'Panoramic Ride',
+        lat: 1.2546,
+        lng: 103.8178,
+        title: 'SkyHelix Sentosa',
+        description: 'Dangle your feet in the open air as a rotating gondola lifts you 79 metres above sea level with a complimentary chilled drink.',
+        costDisplay: 'S$20',
+        minSgd: 20,
+        maxSgd: 20,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Breezy 360-degree views of Sentosa and the Southern Islands.',
+        crowdLevel: 'Moderate',
+        bestTime: '6:15 PM sunset rotation',
+        image: IMG.cableCar,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'skyline-luge',
+        area: 'Sentosa',
+        category: 'Fun Adventure',
+        lat: 1.2530,
+        lng: 103.8173,
+        title: 'Skyline Luge',
+        description: 'Ride the open-air Skyride chairlift above the treetops and race down four gravity-fuelled tracks through illuminated forest curves.',
+        costDisplay: 'S$30',
+        minSgd: 30,
+        maxSgd: 30,
+        honeymoonRating: 4,
+        honeymoonNote: 'Super fun, lighthearted couple competition—try the neon-lit Night Luge.',
+        crowdLevel: 'Moderate',
+        bestTime: '7:00 PM Night Luge',
+        image: IMG.adventure,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'adventure-cove-waterpark',
+        area: 'Sentosa',
+        category: 'Waterpark',
+        lat: 1.2587,
+        lng: 103.8188,
+        title: 'Adventure Cove Waterpark',
+        description: 'Float together along the tropical Adventure River, ride hydro-magnetic coasters, and snorkel over Rainbow Reef with 20,000 fish.',
+        costDisplay: 'S$40',
+        minSgd: 40,
+        maxSgd: 40,
+        honeymoonRating: 3.5,
+        honeymoonNote: 'Great tropical splash day—rent a private shaded cabana for couples.',
+        crowdLevel: 'High',
+        bestTime: 'Weekday mornings at 10:00 AM',
+        image: IMG.tropicalCoast,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'ifly-singapore',
+        area: 'Sentosa',
+        category: 'Indoor Skydiving',
+        lat: 1.2524,
+        lng: 103.8174,
+        title: 'iFly Singapore',
+        description: 'Experience the thrill of indoor bodyflying inside one of the world’s largest vertical wind tunnels overlooking Siloso Beach.',
+        costDisplay: 'S$109',
+        minSgd: 109,
+        maxSgd: 109,
+        honeymoonRating: 3.5,
+        honeymoonNote: 'Unique adrenaline memory for adventurous couples.',
+        crowdLevel: 'Moderate',
+        bestTime: 'Afternoon indoor session',
+        image: IMG.adventure,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'mega-adventure-park',
+        area: 'Sentosa',
+        category: 'Zipline',
+        lat: 1.2564,
+        lng: 103.8141,
+        title: 'Mega Adventure Park',
+        description: 'Fly side-by-side at 60 km/h on a 450-metre zipline soaring over the Imbiah jungle canopy down to Siloso Beach.',
+        costDisplay: 'S$65',
+        minSgd: 65,
+        maxSgd: 65,
+        honeymoonRating: 4,
+        honeymoonNote: 'Dual ziplines let you race side-by-side over the ocean.',
+        crowdLevel: 'Moderate',
+        bestTime: '11:00 AM or 4:00 PM',
+        image: IMG.fortForest,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'fort-siloso',
+        area: 'Sentosa',
+        category: 'Coastal Heritage',
+        lat: 1.2591,
+        lng: 103.8081,
+        title: 'Fort Siloso',
+        description: 'Walk 11 storeys high along a treetop glass-and-steel skywalk to explore Singapore’s preserved coastal artillery fort.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 3.5,
+        honeymoonNote: 'Quiet coastal views overlooking Keppel Bay yachts.',
+        crowdLevel: 'Low',
+        bestTime: '9:00 AM – 11:00 AM',
+        image: IMG.fortForest,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'sentosa-beach-clubs',
+        area: 'Sentosa',
+        category: 'Beach Lounge',
+        lat: 1.2425,
+        lng: 103.8283,
+        title: 'Sentosa Beach Clubs',
+        description: 'Unwind on plush beachfront daybeds at Tanjong Beach Club or FOC Sentosa with chilled rosé, tapas, and infinity pools.',
+        costDisplay: 'S$60–120',
+        minSgd: 60,
+        maxSgd: 120,
+        honeymoonRating: 5,
+        honeymoonNote: 'Tanjong Beach Club is quintessential honeymoon bliss—book a daybed ahead.',
+        crowdLevel: 'Moderate',
+        bestTime: '2:00 PM – 8:00 PM (reserve daybed)',
+        image: IMG.beach,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'resorts-world-sentosa',
+        area: 'Sentosa',
+        category: 'Integrated Resort',
+        lat: 1.2568,
+        lng: 103.8214,
+        title: 'Resorts World Sentosa',
+        description: 'Sentosa’s integrated luxury resort hub featuring celebrity-chef restaurants, festive promenades, luxury hotels, and nightlife.',
+        costDisplay: 'Free entry',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4,
+        honeymoonNote: 'Convenient dining & evening stroll hub after Sentosa attractions.',
+        crowdLevel: 'High',
+        bestTime: 'Evening dining hours',
+        image: IMG.mbsSkyline,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+      {
+        id: 'sentosa-sensoryscape',
+        area: 'Sentosa',
+        category: 'Sensory Walk',
+        lat: 1.2533,
+        lng: 103.8195,
+        title: 'Sentosa Sensoryscape',
+        description: 'Stroll a multi-sensory garden walkway linking Resorts World to the beaches, transforming into an interactive light-art realm at night.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'ImagiNite digital light projections after 7:50 PM are super romantic.',
+        crowdLevel: 'Moderate',
+        bestTime: '7:50 PM – 9:30 PM night light experience',
+        image: IMG.supertrees,
+        fallback: FALLBACK_ART.Sentosa,
+      },
+
+      // 3. HERITAGE & CULTURE (14 items)
+      {
+        id: 'chinatown-streets',
+        area: 'Heritage & Culture',
+        category: 'Historic District',
+        lat: 1.2836,
+        lng: 103.8443,
+        title: 'Chinatown',
+        description: 'Wander beneath red lanterns past pastel Peranakan shophouses, traditional tea houses, artisan boutiques, and vibrant murals.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4,
+        honeymoonNote: 'Pair a heritage walk with hidden wine bars on nearby Ann Siang Hill.',
+        crowdLevel: 'High',
+        bestTime: '4:30 PM – 7:00 PM',
+        image: IMG.chinatown,
+        fallback: FALLBACK_ART.Heritage,
+      },
+      {
+        id: 'buddha-tooth-relic-temple',
+        area: 'Heritage & Culture',
+        category: 'Temple & Roof Garden',
+        lat: 1.2815,
+        lng: 103.8443,
+        title: 'Buddha Tooth Relic Temple',
+        description: 'Step inside an ornate Tang-dynasty-style Buddhist temple housing sacred relics and a tranquil rooftop orchid prayer-wheel garden.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4,
+        honeymoonNote: 'Don’t miss the peaceful rooftop Vairocana Buddha Prayer Wheel.',
+        crowdLevel: 'Moderate',
+        bestTime: '9:30 AM – 11:30 AM',
+        image: IMG.chinatown,
+        fallback: FALLBACK_ART.Heritage,
+      },
+      {
+        id: 'sri-mariamman-temple',
+        area: 'Heritage & Culture',
+        category: 'Historic Temple',
+        lat: 1.2827,
+        lng: 103.8452,
+        title: 'Sri Mariamman Temple',
+        description: 'Admire Singapore’s oldest Hindu temple, famed for its intricately sculpted, multi-tiered Dravidian gopuram tower in the heart of Chinatown.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 3.5,
+        honeymoonNote: 'Remarkable architectural craftsmanship right on South Bridge Road.',
+        crowdLevel: 'Moderate',
+        bestTime: 'Morning or late afternoon',
+        image: IMG.littleIndia,
+        fallback: FALLBACK_ART.Heritage,
+      },
+      {
+        id: 'chinatown-heritage-centre',
+        area: 'Heritage & Culture',
+        category: 'Museum',
+        lat: 1.2834,
+        lng: 103.8444,
+        title: 'Chinatown Heritage Centre',
+        description: 'Step inside three restored 1950s shophouses recreating the intimate living quarters and stories of Singapore’s early pioneers.',
+        costDisplay: 'S$20',
+        minSgd: 20,
+        maxSgd: 20,
+        honeymoonRating: 3.5,
+        honeymoonNote: 'Compact, immersive cultural stop right on Pagoda Street.',
+        crowdLevel: 'Low',
+        bestTime: '11:00 AM – 3:00 PM',
+        image: IMG.chinatown,
+        fallback: FALLBACK_ART.Heritage,
+      },
+      {
+        id: 'maxwell-food-centre',
+        area: 'Heritage & Culture',
+        category: 'Hawker Icon',
+        lat: 1.2804,
+        lng: 103.8448,
+        title: 'Maxwell Food Centre',
+        description: 'Sample legendary Singapore street food under one roof—from Tian Tian Hainanese Chicken Rice to Zhen Zhen porridge and fritters.',
+        costDisplay: 'S$8–15',
+        minSgd: 8,
+        maxSgd: 15,
+        honeymoonRating: 4,
+        honeymoonNote: 'Authentic local lunch date; go just before noon to beat office crowds.',
+        crowdLevel: 'High',
+        bestTime: '11:15 AM early lunch or 2:30 PM',
+        image: IMG.hawkerFood,
+        fallback: FALLBACK_ART.Heritage,
+      },
+      {
+        id: 'kampong-glam',
+        area: 'Heritage & Culture',
+        category: 'Malay-Arab Quarter',
+        lat: 1.3023,
+        lng: 103.8592,
+        title: 'Kampong Glam',
+        description: 'Singapore’s historic Malay-Arab quarter brimming with heritage architecture, bespoke perfumers, textile shops, and indie cafes.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Create custom couple perfumes together at Sifr Aromatics or Jamal Kazura.',
+        crowdLevel: 'Moderate',
+        bestTime: '4:00 PM – 8:00 PM',
+        image: IMG.kampongGlam,
+        fallback: FALLBACK_ART.Heritage,
+      },
+      {
+        id: 'haji-lane',
+        area: 'Heritage & Culture',
+        category: 'Indie Alleyway',
+        lat: 1.3009,
+        lng: 103.8590,
+        title: 'Haji Lane',
+        description: 'Stroll Singapore’s narrowest bohemian alleyway lined with colourful murals, independent fashion labels, photo booths, and live-music bars.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Fun vintage photo-booth strips & indie boutique browsing.',
+        crowdLevel: 'High',
+        bestTime: '5:00 PM – 8:30 PM',
+        image: IMG.kampongGlam,
+        fallback: FALLBACK_ART.Heritage,
+      },
+      {
+        id: 'sultan-mosque',
+        area: 'Heritage & Culture',
+        category: 'Architectural Icon',
+        lat: 1.3023,
+        lng: 103.8590,
+        title: 'Sultan Mosque',
+        description: 'Gaze at the majestic golden domes and palm-lined pedestrian plaza of Singapore’s historic national mosque built in 1824.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Bussorah Street facing the golden domes glows beautifully at sunset.',
+        crowdLevel: 'Moderate',
+        bestTime: '5:30 PM golden hour on Bussorah Street',
+        image: IMG.kampongGlam,
+        fallback: FALLBACK_ART.Heritage,
+      },
+      {
+        id: 'arab-street',
+        area: 'Heritage & Culture',
+        category: 'Cultural Street',
+        lat: 1.3014,
+        lng: 103.8595,
+        title: 'Arab Street',
+        description: 'Browse Persian rugs, Turkish mosaic lamps, and silk fabrics before settling into a cushioned courtyard for Moroccan mint tea.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Cozy Middle Eastern dinner & mint tea under glowing mosaic lanterns.',
+        crowdLevel: 'Moderate',
+        bestTime: '6:30 PM – 9:30 PM',
+        image: IMG.kampongGlam,
+        fallback: FALLBACK_ART.Heritage,
+      },
+      {
+        id: 'little-india',
+        area: 'Heritage & Culture',
+        category: 'Cultural Enclave',
+        lat: 1.3066,
+        lng: 103.8518,
+        title: 'Little India',
+        description: 'Immerse yourselves in fragrant jasmine garland stalls, spice merchants, street murals, and the rainbow-hued House of Tan Teng Niah.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 3.5,
+        honeymoonNote: 'House of Tan Teng Niah is a joyful, colourful photo stop.',
+        crowdLevel: 'High',
+        bestTime: '9:30 AM – 11:30 AM',
+        image: IMG.littleIndia,
+        fallback: FALLBACK_ART.Heritage,
+      },
+      {
+        id: 'tekka-centre',
+        area: 'Heritage & Culture',
+        category: 'Market & Hawker',
+        lat: 1.3061,
+        lng: 103.8507,
+        title: 'Tekka Centre',
+        description: 'Explore a bustling wet market, colourful Indian ethnic wear boutiques upstairs, and beloved biryani & dosa hawker stalls below.',
+        costDisplay: 'S$8–15',
+        minSgd: 8,
+        maxSgd: 15,
+        honeymoonRating: 3,
+        honeymoonNote: 'Great for a quick masala chai, appam, or dum biryani snack.',
+        crowdLevel: 'High',
+        bestTime: '10:00 AM breakfast/brunch',
+        image: IMG.hawkerFood,
+        fallback: FALLBACK_ART.Heritage,
+      },
+      {
+        id: 'katong-joo-chiat',
+        area: 'Heritage & Culture',
+        category: 'Peranakan Enclave',
+        lat: 1.3082,
+        lng: 103.9038,
+        title: 'Katong and Joo Chiat',
+        description: 'Explore Singapore’s charming Peranakan heartland filled with pastel shophouses, artisan bakeries, antique shops, and laksa parlours.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Slow, aesthetic morning café-hopping and boutique browsing.',
+        crowdLevel: 'Low',
+        bestTime: '9:30 AM – 12:30 PM',
+        image: IMG.kampongGlam,
+        fallback: FALLBACK_ART.Heritage,
+      },
+      {
+        id: 'koon-seng-road',
+        area: 'Heritage & Culture',
+        category: 'Pastel Shophouses',
+        lat: 1.3106,
+        lng: 103.9024,
+        title: 'Koon Seng Road',
+        description: 'Admire a picturesque row of 1920s pastel-hued Peranakan terrace houses adorned with intricate ceramic tiles and swinging pintu pagar doors.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'One of Singapore’s prettiest pastel backdrops for couple portraits.',
+        crowdLevel: 'Low',
+        bestTime: '9:00 AM soft morning light',
+        image: IMG.kampongGlam,
+        fallback: FALLBACK_ART.Heritage,
+      },
+      {
+        id: 'tiong-bahru',
+        area: 'Heritage & Culture',
+        category: 'Art Deco Neighbourhood',
+        lat: 1.2845,
+        lng: 103.8325,
+        title: 'Tiong Bahru',
+        description: 'Wander Singapore’s oldest housing estate—a serene Art Deco enclave of curved white walk-ups, indie bookstores, and specialty coffee.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Croissants at Tiong Bahru Bakery + quiet Art Deco street strolls.',
+        crowdLevel: 'Low',
+        bestTime: '9:30 AM – 12:00 PM',
+        image: IMG.coffeeToast,
+        fallback: FALLBACK_ART.Heritage,
+      },
+
+      // 4. ORCHARD & CENTRAL (11 items)
+      {
+        id: 'ion-orchard',
+        area: 'Orchard & Central',
+        category: 'Luxury Mall',
+        lat: 1.3040,
+        lng: 103.8318,
+        title: 'ION Orchard',
+        description: 'Architectural luxury flagship mall featuring international maisons, Bacha Coffee, and the 56th-floor ION Sky observation gallery.',
+        costDisplay: 'Free entry',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4,
+        honeymoonNote: 'Stop by Bacha Coffee on Level 1 for gilded Moroccan coffee & croissants.',
+        crowdLevel: 'High',
+        bestTime: '1:00 PM – 4:00 PM',
+        image: IMG.orchard,
+        fallback: FALLBACK_ART.Orchard,
+      },
+      {
+        id: 'orchard-road',
+        area: 'Orchard & Central',
+        category: 'Shopping Boulevard',
+        lat: 1.3039,
+        lng: 103.8335,
+        title: 'Orchard Road',
+        description: 'Stroll Singapore’s famous tree-lined shopping boulevard connecting designer malls, Design Orchard local labels, and Somerset youth hubs.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 3.5,
+        honeymoonNote: 'Check out Design Orchard for locally crafted Singaporean gifts.',
+        crowdLevel: 'High',
+        bestTime: 'Afternoon or evening',
+        image: IMG.orchard,
+        fallback: FALLBACK_ART.Orchard,
+      },
+      {
+        id: 'boat-quay',
+        area: 'Orchard & Central',
+        category: 'Riverside Dining',
+        lat: 1.2869,
+        lng: 103.8492,
+        title: 'Boat Quay',
+        description: 'Dine riverside in restored 19th-century shophouses framed directly beneath the glittering towers of the financial district.',
+        costDisplay: 'S$25–50',
+        minSgd: 25,
+        maxSgd: 50,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Atmospheric riverfront dining with dramatic skyscraper reflections.',
+        crowdLevel: 'High',
+        bestTime: '7:00 PM – 9:30 PM',
+        image: IMG.riverQuay,
+        fallback: FALLBACK_ART.Orchard,
+      },
+      {
+        id: 'clarke-quay',
+        area: 'Orchard & Central',
+        category: 'Riverfront Nightlife',
+        lat: 1.2906,
+        lng: 103.8465,
+        title: 'Clarke Quay',
+        description: 'Historic riverside warehouse district revitalized with pastel riverfront dining, live music lounges, and evening boat jetties.',
+        costDisplay: 'Free entry',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4,
+        honeymoonNote: 'Lively evening riverside stroll & starting point for the River Cruise.',
+        crowdLevel: 'High',
+        bestTime: '7:30 PM – 11:00 PM',
+        image: IMG.riverQuay,
+        fallback: FALLBACK_ART.Orchard,
+      },
+      {
+        id: 'newton-food-centre',
+        area: 'Orchard & Central',
+        category: 'Hawker Feast',
+        lat: 1.3120,
+        lng: 103.8396,
+        title: 'Newton Food Centre',
+        description: 'Open-air hawker icon made famous in Crazy Rich Asians, beloved for BBQ sambal stingray, oyster omelettes, and tiger prawns.',
+        costDisplay: 'S$15–30',
+        minSgd: 15,
+        maxSgd: 30,
+        honeymoonRating: 4,
+        honeymoonNote: 'Fun evening hawker feast under palm trees near Orchard.',
+        crowdLevel: 'High',
+        bestTime: '7:30 PM dinner',
+        image: IMG.hawkerFood,
+        fallback: FALLBACK_ART.Orchard,
+      },
+      {
+        id: 'lau-pa-sat',
+        area: 'Orchard & Central',
+        category: 'Satay Street',
+        lat: 1.2805,
+        lng: 103.8504,
+        title: 'Lau Pa Sat',
+        description: 'Dine inside a Victorian cast-iron market hall before heading outside at night when Boon Tat Street closes for sizzling satay grills.',
+        costDisplay: 'S$12–25',
+        minSgd: 12,
+        maxSgd: 25,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Satay Street under fairy lights surrounded by skyscrapers is iconic.',
+        crowdLevel: 'High',
+        bestTime: '7:30 PM – 9:30 PM (Satay Street opens 7 PM)',
+        image: IMG.hawkerFood,
+        fallback: FALLBACK_ART.Orchard,
+      },
+      {
+        id: 'dempsey-hill',
+        area: 'Orchard & Central',
+        category: 'Lush Dining Enclave',
+        lat: 1.3043,
+        lng: 103.8095,
+        title: 'Dempsey Hill',
+        description: 'Set amidst lush jungle greenery, historic colonial barracks house candlelit restaurants, wine bars, florists, and contemporary galleries.',
+        costDisplay: 'S$40–90',
+        minSgd: 40,
+        maxSgd: 90,
+        honeymoonRating: 5,
+        honeymoonNote: 'Singapore’s dreamiest date-night enclave (Claudine, Candlenut, Burnt Ends).',
+        crowdLevel: 'Low',
+        bestTime: '7:00 PM dinner reservation',
+        image: IMG.dining,
+        fallback: FALLBACK_ART.Orchard,
+      },
+      {
+        id: 'singapore-botanic-gardens',
+        area: 'Orchard & Central',
+        category: 'UNESCO Gardens',
+        lat: 1.3138,
+        lng: 103.8159,
+        title: 'Singapore Botanic Gardens',
+        description: 'Stroll 160-year-old tropical gardens, Swan Lake, heritage bandstands, and primary rainforest trails right in the heart of the city.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 5,
+        honeymoonNote: 'Romantic morning walk followed by brunch at The Halia or Botanico.',
+        crowdLevel: 'Low',
+        bestTime: '8:00 AM – 10:30 AM',
+        image: IMG.botanic,
+        fallback: FALLBACK_ART.Orchard,
+      },
+      {
+        id: 'national-orchid-garden',
+        area: 'Orchard & Central',
+        category: 'Floral Sanctuary',
+        lat: 1.3118,
+        lng: 103.8143,
+        title: 'National Orchid Garden',
+        description: 'Nestled inside the Botanic Gardens, marvel at over 1,000 orchid species, the misty Tropical Montane Orchidetum, and silver arches.',
+        costDisplay: 'S$15',
+        minSgd: 15,
+        maxSgd: 15,
+        honeymoonRating: 5,
+        honeymoonNote: 'Exquisite floral arches and cool mist house make for dreamy portraits.',
+        crowdLevel: 'Low',
+        bestTime: '8:30 AM – 10:30 AM',
+        image: IMG.botanic,
+        fallback: FALLBACK_ART.Orchard,
+      },
+      {
+        id: 'fort-canning-park',
+        area: 'Orchard & Central',
+        category: 'Hilltop Park',
+        lat: 1.2944,
+        lng: 103.8458,
+        title: 'Fort Canning Park',
+        description: 'Explore a historic hilltop park crowned by ancient rain trees, Sang Nila Utama Garden, and the famous spiral Tree Tunnel staircase.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Arrive early for the famous Tree Tunnel shot, then stroll Sang Nila Utama Garden.',
+        crowdLevel: 'Moderate',
+        bestTime: '8:00 AM morning light',
+        image: IMG.rainforest,
+        fallback: FALLBACK_ART.Orchard,
+      },
+      {
+        id: 'mustafa-centre',
+        area: 'Orchard & Central',
+        category: '24-Hr Shopping',
+        lat: 1.3098,
+        lng: 103.8556,
+        title: 'Mustafa Centre',
+        description: 'Experience Singapore’s legendary 24-hour multi-storey emporium selling everything from perfumes and chocolates to electronics and souvenirs.',
+        costDisplay: 'Free entry',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 3,
+        honeymoonNote: 'Best spot for late-night souvenir, snack & perfume shopping.',
+        crowdLevel: 'High',
+        bestTime: '10:30 PM late-night browse',
+        image: IMG.orchard,
+        fallback: FALLBACK_ART.Orchard,
+      },
+
+      // 5. MANDAI & NATURE (10 items)
+      {
+        id: 'night-safari',
+        area: 'Mandai & Nature',
+        category: 'Nocturnal Wildlife',
+        lat: 1.4022,
+        lng: 103.7881,
+        title: 'Night Safari',
+        description: 'Journey through moonlit rainforest trails aboard an open-sided tram and lantern-lit walking paths in the world’s first nocturnal zoo.',
+        costDisplay: 'S$55',
+        minSgd: 55,
+        maxSgd: 55,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Atmospheric after-dark adventure—book the 7:15 PM first entry slot.',
+        crowdLevel: 'High',
+        bestTime: '7:15 PM entry slot',
+        image: IMG.wildlifeNight,
+        fallback: FALLBACK_ART.Nature,
+      },
+      {
+        id: 'singapore-zoo',
+        area: 'Mandai & Nature',
+        category: 'Rainforest Zoo',
+        lat: 1.4043,
+        lng: 103.7930,
+        title: 'Singapore Zoo',
+        description: 'Walk through lush, open-concept rainforest habitats where orangutans swing freely overhead and pygmy hippos glide underwater.',
+        costDisplay: 'S$48',
+        minSgd: 48,
+        maxSgd: 48,
+        honeymoonRating: 4,
+        honeymoonNote: 'World-renowned rainforest park; consider the Breakfast in the Wild experience.',
+        crowdLevel: 'High',
+        bestTime: '8:30 AM opening',
+        image: IMG.birdsZoo,
+        fallback: FALLBACK_ART.Nature,
+      },
+      {
+        id: 'bird-paradise',
+        area: 'Mandai & Nature',
+        category: 'Walk-in Aviaries',
+        lat: 1.4068,
+        lng: 103.7811,
+        title: 'Bird Paradise',
+        description: 'Step inside eight massive walk-through aviaries featuring dramatic waterfalls, scarlet ibis wetlands, and thousands of exotic birds.',
+        costDisplay: 'S$48',
+        minSgd: 48,
+        maxSgd: 48,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Crimson Wetlands & the indoor penguin cove are visually breathtaking.',
+        crowdLevel: 'Moderate',
+        bestTime: '9:00 AM opening',
+        image: IMG.birdsZoo,
+        fallback: FALLBACK_ART.Nature,
+      },
+      {
+        id: 'river-wonders',
+        area: 'Mandai & Nature',
+        category: 'River Wildlife & Pandas',
+        lat: 1.4036,
+        lng: 103.7867,
+        title: 'River Wonders',
+        description: 'Explore freshwater ecosystems from the Yangtze to the Amazon, home to Giant Pandas Jia Jia & Le Le and the Amazon River Quest boat ride.',
+        costDisplay: 'S$42',
+        minSgd: 42,
+        maxSgd: 42,
+        honeymoonRating: 4,
+        honeymoonNote: 'Shaded, covered walkways make it great even during tropical showers.',
+        crowdLevel: 'Moderate',
+        bestTime: '10:00 AM – 1:00 PM',
+        image: IMG.birdsZoo,
+        fallback: FALLBACK_ART.Nature,
+      },
+      {
+        id: 'exploria-mandai',
+        area: 'Mandai & Nature',
+        category: 'Digital Nature Experience',
+        lat: 1.4050,
+        lng: 103.7845,
+        title: 'Exploria',
+        description: 'Mandai’s immersive indoor nature-tech attraction combining interactive digital ecosystems, bioluminescent worlds, and sensory storytelling.',
+        costDisplay: 'S$38',
+        minSgd: 38,
+        maxSgd: 38,
+        honeymoonRating: 4,
+        honeymoonNote: 'Air-conditioned interactive escape between Mandai’s outdoor parks.',
+        crowdLevel: 'Moderate',
+        bestTime: '1:00 PM – 4:00 PM midday break',
+        image: IMG.artScience,
+        fallback: FALLBACK_ART.Nature,
+      },
+      {
+        id: 'macritchie-reservoir',
+        area: 'Mandai & Nature',
+        category: 'Lakeside Trail',
+        lat: 1.3448,
+        lng: 103.8224,
+        title: 'MacRitchie Reservoir',
+        description: 'Singapore’s oldest reservoir surrounded by tranquil forest boardwalks, lakeside pavilions, and kayak rentals.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 3.5,
+        honeymoonNote: 'Peaceful lakeside nature morning for active couples.',
+        crowdLevel: 'Low',
+        bestTime: '7:30 AM – 10:00 AM',
+        image: IMG.rainforest,
+        fallback: FALLBACK_ART.Nature,
+      },
+      {
+        id: 'treetop-walk',
+        area: 'Mandai & Nature',
+        category: 'Canopy Suspension Bridge',
+        lat: 1.3606,
+        lng: 103.8124,
+        title: 'TreeTop Walk',
+        description: 'Hike through MacRitchie’s primary rainforest to cross a 250-metre freestanding suspension bridge suspended high above the jungle canopy.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 3.5,
+        honeymoonNote: 'Scenic canopy bridge hike (note: closed on Mondays for maintenance).',
+        crowdLevel: 'Low',
+        bestTime: '8:00 AM Tue–Fri',
+        image: IMG.rainforest,
+        fallback: FALLBACK_ART.Nature,
+      },
+      {
+        id: 'southern-ridges',
+        area: 'Mandai & Nature',
+        category: 'Elevated Ridge Walk',
+        lat: 1.2793,
+        lng: 103.8168,
+        title: 'Southern Ridges',
+        description: 'Traverse a 10 km elevated canopy trail connecting Mount Faber, Telok Blangah Hill, and HortPark with sweeping harbour panoramas.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4,
+        honeymoonNote: 'Walk the elevated Forest Walk segment from Henderson Waves to HortPark.',
+        crowdLevel: 'Low',
+        bestTime: '5:00 PM – 6:45 PM',
+        image: IMG.fortForest,
+        fallback: FALLBACK_ART.Nature,
+      },
+      {
+        id: 'henderson-waves',
+        area: 'Mandai & Nature',
+        category: 'Sculptural Bridge',
+        lat: 1.2761,
+        lng: 103.8154,
+        title: 'Henderson Waves',
+        description: 'Singapore’s highest pedestrian bridge—a sculptural, wave-like timber structure 36 metres above the forest with sheltered alcove seats.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Iconic architectural wave bridge illuminated in warm amber light after 7 PM.',
+        crowdLevel: 'Low',
+        bestTime: '6:15 PM sunset into evening illumination',
+        image: IMG.fortForest,
+        fallback: FALLBACK_ART.Nature,
+      },
+      {
+        id: 'kranji-marshes',
+        area: 'Mandai & Nature',
+        category: 'Wetland Sanctuary',
+        lat: 1.4184,
+        lng: 103.7267,
+        title: 'Kranji Marshes',
+        description: 'Discover Singapore’s largest freshwater marshland in the peaceful northwest countryside, complete with Raptor Tower panoramic views.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 3.5,
+        honeymoonNote: 'Off-the-beaten-path nature sanctuary for birdwatching couples.',
+        crowdLevel: 'Low',
+        bestTime: '8:00 AM – 10:00 AM',
+        image: IMG.islandWetland,
+        fallback: FALLBACK_ART.Nature,
+      },
+
+      // 6. EAST & CHANGI (5 items)
+      {
+        id: 'jewel-changi-airport',
+        area: 'East & Changi',
+        category: 'Indoor Waterfall & Gardens',
+        lat: 1.3602,
+        lng: 103.9897,
+        title: 'Jewel Changi Airport',
+        description: 'Marvel at the world’s tallest indoor waterfall (HSBC Rain Vortex) surrounded by terraced Shiseido Forest Valley gardens and sky nets.',
+        costDisplay: 'Free (Canopy Park S$8)',
+        minSgd: 0,
+        maxSgd: 8,
+        honeymoonRating: 5,
+        honeymoonNote: 'Arrive 4 hours early before departure—catch the nightly Rain Vortex light show.',
+        crowdLevel: 'High',
+        bestTime: '8:00 PM / 9:00 PM light & music show',
+        image: IMG.jewel,
+        fallback: FALLBACK_ART.EastChangi,
+      },
+      {
+        id: 'pulau-ubin',
+        area: 'East & Changi',
+        category: 'Rustic Island Escape',
+        lat: 1.4126,
+        lng: 103.9577,
+        title: 'Pulau Ubin',
+        description: 'Hop aboard a 10-minute wooden bumboat from Changi to step back into 1960s Singapore—cycling past quarries, mangroves, and kampongs.',
+        costDisplay: 'S$8 (bumboat)',
+        minSgd: 8,
+        maxSgd: 8,
+        honeymoonRating: 4,
+        honeymoonNote: 'Slow, nostalgic island cycling escape away from city skyscrapers.',
+        crowdLevel: 'Low',
+        bestTime: '8:30 AM morning ferry',
+        image: IMG.islandWetland,
+        fallback: FALLBACK_ART.EastChangi,
+      },
+      {
+        id: 'chek-jawa-wetlands',
+        area: 'East & Changi',
+        category: 'Coastal Boardwalk',
+        lat: 1.4098,
+        lng: 103.9912,
+        title: 'Chek Jawa Wetlands',
+        description: 'Located on Pulau Ubin’s eastern tip, walk coastal mangrove boardwalks, spot wild boars and hornbills, and climb Jejawi Tower.',
+        costDisplay: 'S$15–20 (bike/van)',
+        minSgd: 15,
+        maxSgd: 20,
+        honeymoonRating: 4,
+        honeymoonNote: 'Serene coastal boardwalks meeting six distinct intertidal ecosystems.',
+        crowdLevel: 'Low',
+        bestTime: 'Morning low tide',
+        image: IMG.islandWetland,
+        fallback: FALLBACK_ART.EastChangi,
+      },
+      {
+        id: 'east-coast-park',
+        area: 'East & Changi',
+        category: 'Seaside Cycling',
+        lat: 1.3008,
+        lng: 103.9122,
+        title: 'East Coast Park',
+        description: 'Cycle along palm-fringed seaside paths watching ships anchored in the Singapore Strait, followed by beachside hawker satay or seafood.',
+        costDisplay: 'Free (bike ~S$10)',
+        minSgd: 0,
+        maxSgd: 10,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Breezy golden-hour tandem bike ride ending at East Coast Lagoon Food Village.',
+        crowdLevel: 'Moderate',
+        bestTime: '5:00 PM – 8:00 PM',
+        image: IMG.tropicalCoast,
+        fallback: FALLBACK_ART.EastChangi,
+      },
+      {
+        id: 'changi-coastal-trails',
+        area: 'East & Changi',
+        category: 'Sunset Boardwalk',
+        lat: 1.3912,
+        lng: 103.9877,
+        title: 'Changi Coastal Trails',
+        description: 'Stroll the 2.2 km Sunset Walk wooden boardwalk hugging the northern coastline with views across to Pulau Ubin and passing ferries.',
+        costDisplay: 'Free',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Quiet, romantic sunset boardwalk far from tourist crowds.',
+        crowdLevel: 'Low',
+        bestTime: '5:45 PM – 7:00 PM sunset',
+        image: IMG.islandWetland,
+        fallback: FALLBACK_ART.EastChangi,
+      },
+
+      // 7. DINING & ROMANCE (17 items)
+      {
+        id: 'singapore-river-cruise',
+        area: 'Dining & Romance',
+        category: 'Evening Boat Ride',
+        lat: 1.2889,
+        lng: 103.8468,
+        title: 'Singapore River Cruise',
+        description: 'Glide down the historic Singapore River in a traditional electric bumboat from Clarke Quay past colonial bridges to Marina Bay.',
+        costDisplay: 'S$28',
+        minSgd: 28,
+        maxSgd: 28,
+        honeymoonRating: 5,
+        honeymoonNote: 'Effortless evening romance—sit at the open rear deck at dusk.',
+        crowdLevel: 'Moderate',
+        bestTime: '6:45 PM – 7:30 PM twilight sailing',
+        image: IMG.riverQuay,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'private-yacht-charter',
+        area: 'Dining & Romance',
+        category: 'Private Charter',
+        lat: 1.2468,
+        lng: 103.8415,
+        title: 'Private Yacht Charter',
+        description: 'Sail privately from ONE°15 Marina Sentosa to drop anchor in Lazarus Island’s turquoise lagoon for swimming, paddleboarding, and sunset drinks.',
+        costDisplay: 'S$225–400',
+        minSgd: 225,
+        maxSgd: 400,
+        honeymoonRating: 5,
+        honeymoonNote: 'Ultimate private honeymoon afternoon—includes skyline cruise back at dusk.',
+        crowdLevel: 'Low',
+        bestTime: '3:30 PM – 7:30 PM golden-hour charter',
+        image: IMG.yacht,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'sunset-sailing-experience',
+        area: 'Dining & Romance',
+        category: 'Tall Ship Cruise',
+        lat: 1.2582,
+        lng: 103.8195,
+        title: 'Sunset Sailing Experience',
+        description: 'Set sail aboard the Royal Albatross four-masted traditional tall ship along Sentosa’s southern coast with a multi-course sunset dinner.',
+        costDisplay: 'S$225',
+        minSgd: 225,
+        maxSgd: 225,
+        honeymoonRating: 5,
+        honeymoonNote: 'Romantic tall-ship sunset dinner cruise on the open sea.',
+        crowdLevel: 'Moderate',
+        bestTime: '6:00 PM Sunset Sail departure',
+        image: IMG.yacht,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'rooftop-dining',
+        area: 'Dining & Romance',
+        category: 'Skyline Gastronomy',
+        lat: 1.2835,
+        lng: 103.8608,
+        title: 'Rooftop Dining',
+        description: 'Savour modern Asian or Mediterranean cuisine at CÉ LA VI, Artemis Grill, or LeVeL33 with front-row seats to Marina Bay’s laser shows.',
+        costDisplay: 'S$120–200',
+        minSgd: 120,
+        maxSgd: 200,
+        honeymoonRating: 5,
+        honeymoonNote: 'Request a Marina Bay-facing terrace table well in advance.',
+        crowdLevel: 'Moderate',
+        bestTime: '7:00 PM dinner seating',
+        image: IMG.dining,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'rooftop-bars',
+        area: 'Dining & Romance',
+        category: 'Sunset Cocktails',
+        lat: 1.2839,
+        lng: 103.8536,
+        title: 'Rooftop Bars',
+        description: 'Sip artisanal cocktails beside rooftop infinity pools at Lantern (Fullerton Bay) or Smoke & Mirrors overlooking the bay.',
+        costDisplay: 'S$45–80',
+        minSgd: 45,
+        maxSgd: 80,
+        honeymoonRating: 5,
+        honeymoonNote: 'Lantern at Fullerton Bay Hotel offers unmatched views of MBS across the water.',
+        crowdLevel: 'Moderate',
+        bestTime: '6:00 PM sunset cocktails',
+        image: IMG.cocktails,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'mbs-infinity-pool',
+        area: 'Dining & Romance',
+        category: 'Luxury Stay',
+        lat: 1.2838,
+        lng: 103.8603,
+        title: 'Marina Bay Sands Infinity Pool',
+        description: 'Swim at the edge of the world’s largest rooftop infinity pool on Level 57, exclusive to overnight Marina Bay Sands hotel guests.',
+        costDisplay: 'Hotel Guests',
+        minSgd: 0,
+        maxSgd: 0,
+        honeymoonRating: 5,
+        honeymoonNote: 'Bucket-list honeymoon splurge—book even 1 night for sunrise & midnight swims.',
+        crowdLevel: 'High',
+        bestTime: '6:30 AM sunrise or 10:30 PM night swim',
+        image: IMG.mbsSkyline,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'couples-spa',
+        area: 'Dining & Romance',
+        category: 'Wellness Sanctuary',
+        lat: 1.2496,
+        lng: 103.8245,
+        title: 'Couples’ Spa',
+        description: 'Indulge in a private couple’s treatment suite at Auriga Spa or Banyan Tree Spa with floral baths, warm oils, and vitality pools.',
+        costDisplay: 'S$175–275',
+        minSgd: 175,
+        maxSgd: 275,
+        honeymoonRating: 5,
+        honeymoonNote: 'Pure post-wedding relaxation—Auriga Spa at Capella Sentosa is heavenly.',
+        crowdLevel: 'Low',
+        bestTime: '2:00 PM – 5:00 PM',
+        image: IMG.spa,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'fine-dining-experience',
+        area: 'Dining & Romance',
+        category: 'Michelin Tasting',
+        lat: 1.2896,
+        lng: 103.8515,
+        title: 'Fine Dining Experience',
+        description: 'Celebrate your marriage with a Michelin-starred tasting menu at Odette or Labyrinth showcasing contemporary French or Singaporean gastronomy.',
+        costDisplay: 'S$250–400',
+        minSgd: 250,
+        maxSgd: 400,
+        honeymoonRating: 5,
+        honeymoonNote: 'Book 6–8 weeks ahead and mention your honeymoon for special touches.',
+        crowdLevel: 'Low',
+        bestTime: '7:30 PM tasting menu',
+        image: IMG.dining,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'private-photography-session',
+        area: 'Dining & Romance',
+        category: 'Couple Portraits',
+        lat: 1.2825,
+        lng: 103.8620,
+        title: 'Private Photography Session',
+        description: 'Capture timeless honeymoon portraits with a local editorial photographer across Gardens by the Bay, Marina Bay, or Koon Seng Road.',
+        costDisplay: 'S$100–175',
+        minSgd: 100,
+        maxSgd: 175,
+        honeymoonRating: 5,
+        honeymoonNote: 'Sunrise (7:00 AM) ensures soft light and empty iconic backdrops.',
+        crowdLevel: 'Low',
+        bestTime: '7:00 AM sunrise or 5:30 PM golden hour',
+        image: IMG.couplePhoto,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'waterfront-restaurant-dinner',
+        area: 'Dining & Romance',
+        category: 'Bayfront Dinner',
+        lat: 1.2836,
+        lng: 103.8538,
+        title: 'Waterfront Restaurant Dinner',
+        description: 'Dine right at water’s edge along Collyer Quay or Fullerton Bay with uninterrupted views of the Spectra light show across the bay.',
+        costDisplay: 'S$90–160',
+        minSgd: 90,
+        maxSgd: 160,
+        honeymoonRating: 5,
+        honeymoonNote: 'La Brasserie or Kinki terrace delivers romantic bayfront ambiance.',
+        crowdLevel: 'Moderate',
+        bestTime: '7:30 PM dinner',
+        image: IMG.dining,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'try-chilli-crab',
+        area: 'Dining & Romance',
+        category: 'Iconic Seafood',
+        lat: 1.2895,
+        lng: 103.8482,
+        title: 'Try Chilli Crab',
+        description: 'Feast on Singapore’s national dish at Jumbo Seafood or Long Beach—sweet, savoury tomato-chilli crab paired with golden fried mantou buns.',
+        costDisplay: 'S$65–95',
+        minSgd: 65,
+        maxSgd: 95,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Book a riverside table at Jumbo Seafood Riverside Point.',
+        crowdLevel: 'High',
+        bestTime: '6:30 PM early dinner (reserve ahead)',
+        image: IMG.hawkerFood,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'try-hainanese-chicken-rice',
+        area: 'Dining & Romance',
+        category: 'National Dish',
+        lat: 1.2804,
+        lng: 103.8448,
+        title: 'Try Hainanese Chicken Rice',
+        description: 'Taste silky poached chicken over fragrant pandan-ginger rice with fiery chilli sauce—from Tian Tian hawker stall to Chatterbox.',
+        costDisplay: 'S$6–28',
+        minSgd: 6,
+        maxSgd: 28,
+        honeymoonRating: 4,
+        honeymoonNote: 'Compare Maxwell’s Tian Tian with Chatterbox at Hilton Orchard.',
+        crowdLevel: 'High',
+        bestTime: '11:30 AM lunch',
+        image: IMG.hawkerFood,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'try-laksa',
+        area: 'Dining & Romance',
+        category: 'Peranakan Classic',
+        lat: 1.3055,
+        lng: 103.9052,
+        title: 'Try Laksa',
+        description: 'Slurp rich, fragrant coconut-curry noodle soup at 328 Katong Laksa topped with prawns, fishcake, and laksa leaves—eaten with just a spoon.',
+        costDisplay: 'S$7–10',
+        minSgd: 7,
+        maxSgd: 10,
+        honeymoonRating: 4,
+        honeymoonNote: 'Pair a bowl in Katong with a pastel shophouse walk on Koon Seng Road.',
+        crowdLevel: 'Moderate',
+        bestTime: '10:30 AM brunch',
+        image: IMG.hawkerFood,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'try-kaya-toast-kopi',
+        area: 'Dining & Romance',
+        category: 'Heritage Breakfast',
+        lat: 1.2812,
+        lng: 103.8415,
+        title: 'Try Kaya Toast and Kopi',
+        description: 'Start a morning like a true Singaporean with charcoal-toasted bread slathered in coconut-pandan jam, cold butter, soft eggs, and kopi.',
+        costDisplay: 'S$6–9',
+        minSgd: 6,
+        maxSgd: 9,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Tong Ah Eating House on Keong Saik Road has charming heritage vibes.',
+        crowdLevel: 'Moderate',
+        bestTime: '8:30 AM – 10:00 AM breakfast',
+        image: IMG.coffeeToast,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'explore-cocktail-bars',
+        area: 'Dining & Romance',
+        category: 'World’s Best Bars',
+        lat: 1.3001,
+        lng: 103.8578,
+        title: 'Explore Singapore’s Cocktail Bars',
+        description: 'Dress up for Asia’s Best Bars—from ATLAS’s breathtaking Art Deco Grand Lobby & gin tower to Jigger & Pony’s warm hospitality.',
+        costDisplay: 'S$50–80',
+        minSgd: 50,
+        maxSgd: 80,
+        honeymoonRating: 5,
+        honeymoonNote: 'ATLAS’s Great Gatsby interior is jaw-dropping—reserve weeks ahead.',
+        crowdLevel: 'Moderate',
+        bestTime: '6:00 PM or 9:00 PM reservation',
+        image: IMG.cocktails,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'catch-live-show-esplanade',
+        area: 'Dining & Romance',
+        category: 'Evening Performance',
+        lat: 1.2898,
+        lng: 103.8556,
+        title: 'Catch a Live Show at Esplanade',
+        description: 'Enjoy a symphony concert, intimate acoustic set at the Outdoor Theatre, or theatrical performance at Singapore’s premier arts venue.',
+        costDisplay: 'S$40–120',
+        minSgd: 40,
+        maxSgd: 120,
+        honeymoonRating: 4.5,
+        honeymoonNote: 'Free weekend sunset acoustic sets often play right by the waterfront.',
+        crowdLevel: 'Moderate',
+        bestTime: '7:30 PM evening performance',
+        image: IMG.esplanade,
+        fallback: FALLBACK_ART.Romance,
+      },
+      {
+        id: 'visit-speakeasy-bar',
+        area: 'Dining & Romance',
+        category: 'Hidden Speakeasy',
+        lat: 1.2877,
+        lng: 103.8468,
+        title: 'Visit a Speakeasy Bar',
+        description: 'Slip behind unmarked shophouse doors at 28 HongKong Street or Mama Diam into intimate, candlelit cocktail hideaways.',
+        costDisplay: 'S$50–80',
+        minSgd: 50,
+        maxSgd: 80,
+        honeymoonRating: 5,
+        honeymoonNote: 'Cozy, intimate date-night cap after dinner in Chinatown or Boat Quay.',
+        crowdLevel: 'Low',
+        bestTime: '9:30 PM – Midnight',
+        image: IMG.cocktails,
+        fallback: FALLBACK_ART.Romance,
+      },
+    ];
+
+    // Unified Application State (No profile switcher—shared state for everyone)
+    let state = {
+      mainView: 'explore', // 'explore' | 'final'
+      shortlistGrouping: 'area', // 'area' | 'priority'
+      selectedArea: 'All Areas',
+      searchQuery: '',
+      honeymoonMin: 'all',
+      crowdFilter: 'all',
+      priorityFilter: 'all',
+      roomCode: 'LAKSHAY-PARI-2027',
+      isLiveConnected: false,
+      userItems: {},
+    };
+
+    function encodeCompactState(itemsObj) {
+      const compactPayload = {};
+      Object.entries(itemsObj || {}).forEach(([k, v]) => {
+        if (v && (v.shortlisted || v.priority || v.note)) {
+          compactPayload[k] = {
+            s: v.shortlisted ? 1 : 0,
+            p: v.priority || '',
+            n: v.note || '',
+          };
+        }
+      });
+      return btoa(unescape(encodeURIComponent(JSON.stringify(compactPayload))));
+    }
+
+    function decodeCompactState(code) {
+      const decoded = JSON.parse(decodeURIComponent(escape(atob(code))));
+      const result = {};
+      Object.entries(decoded || {}).forEach(([id, val]) => {
+        result[id] = {
+          shortlisted: Boolean(val.s),
+          priority: val.p || '',
+          note: val.n || '',
+        };
+      });
+      return result;
+    }
+
+    function syncUrlHash() {
+      try {
+        const hasEntries = Object.values(state.userItems).some((v) => v && (v.shortlisted || v.priority || v.note));
+        if (hasEntries) {
+          const encoded = encodeCompactState(state.userItems);
+          if (encoded.length < 32000) {
+            history.replaceState(null, '', '#state=' + encoded);
+          }
+        } else if (window.location.hash.startsWith('#state=')) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const savedRoom = localStorage.getItem(ROOM_STORAGE_KEY);
+        if (savedRoom && savedRoom.trim()) {
+          state.roomCode = savedRoom.trim().toUpperCase();
+        }
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.userItems = parsed;
+          }
+        }
+        // Check URL hash (#state=...) so anyone opening a shared link sees existing selections & notes immediately
+        if (window.location.hash && window.location.hash.startsWith('#state=')) {
+          const hashCode = window.location.hash.slice('#state='.length).trim();
+          if (hashCode) {
+            const hashItems = decodeCompactState(hashCode);
+            state.userItems = { ...state.userItems, ...hashItems };
+            saveState(false);
+          }
+        }
+      } catch (e) {
+        console.warn('Unable to load saved shortlist:', e);
+      }
+      const headerRoomEl = document.getElementById('headerRoomCode');
+      if (headerRoomEl) headerRoomEl.textContent = state.roomCode;
+    }
+
+    function saveState(updateHash = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.userItems));
+        if (updateHash) syncUrlHash();
+      } catch (e) {
+        console.warn('Unable to save shortlist:', e);
+      }
+    }
+
+    function updateSyncStatusUI(isConnected, label) {
+      state.isLiveConnected = Boolean(isConnected);
+      const dot = document.getElementById('syncStatusDot');
+      const text = document.getElementById('syncStatusText');
+      const modalPill = document.getElementById('modalConnectionPill');
+
+      if (dot) {
+        dot.className = isConnected
+          ? 'w-2 h-2 rounded-full bg-[#7D9B8A] animate-pulse'
+          : 'w-2 h-2 rounded-full bg-[#7D9B8A]';
+      }
+      if (text) {
+        text.textContent = label || (isConnected ? 'Live Sync Connected' : 'Shared State Ready');
+      }
+      if (modalPill) {
+        modalPill.textContent = isConnected ? '● Live Cloud Sync Connected' : '● Shared State Ready (Local + Link)';
+      }
+    }
+
+    function applyRemoteRoomItems(remoteItems) {
+      if (!remoteItems || typeof remoteItems !== 'object') return;
+      const activeEl = document.activeElement;
+      const activeNoteId = activeEl && activeEl.dataset && activeEl.dataset.noteId ? activeEl.dataset.noteId : null;
+      const activeNoteVal = activeNoteId ? activeEl.value : null;
+      const selStart = activeNoteId ? activeEl.selectionStart : null;
+
+      state.userItems = { ...remoteItems };
+      saveState();
+      refreshAllViews(false);
+
+      if (activeNoteId) {
+        const restoredInput = document.querySelector(`[data-note-id="${activeNoteId}"]`);
+        if (restoredInput) {
+          restoredInput.value = activeNoteVal;
+          restoredInput.focus();
+          if (typeof selStart === 'number') {
+            restoredInput.setSelectionRange(selStart, selStart);
+          }
+        }
+      }
+    }
+
+    function getUserItem(id) {
+      return state.userItems[id] || { shortlisted: false, priority: '', note: '' };
+    }
+
+    function isItemInFinalShortlist(uItem) {
+      return (uItem.shortlisted || uItem.priority === 'Must Do' || uItem.priority === 'Maybe') && uItem.priority !== 'Skip';
+    }
+
+    function formatInrPerPerson(item) {
+      if (item.minSgd === 0 && item.maxSgd === 0) return '₹0';
+      const minInr = Math.round(item.minSgd * SGD_TO_INR);
+      const maxInr = Math.round(item.maxSgd * SGD_TO_INR);
+      if (minInr === maxInr) return `₹${minInr.toLocaleString('en-IN')}`;
+      return `₹${minInr.toLocaleString('en-IN')}–₹${maxInr.toLocaleString('en-IN')}`;
+    }
+
+    function formatCoupleCostLabel(item) {
+      if (item.minSgd === 0 && item.maxSgd === 0) return 'Free (₹0)';
+      const avgCoupleSgd = Math.round(((item.minSgd + item.maxSgd) / 2) * 2);
+      const avgCoupleInr = Math.round(avgCoupleSgd * SGD_TO_INR);
+      return `S$${avgCoupleSgd.toLocaleString()} (₹${avgCoupleInr.toLocaleString('en-IN')})`;
+    }
+
+    // Navigation between Explore All (88) and Final Shortlist & Cost Summary
+    function switchMainView(view) {
+      state.mainView = view;
+      const exploreEl = document.getElementById('exploreView');
+      const finalEl = document.getElementById('finalShortlistView');
+      const navExploreBtn = document.getElementById('navExploreBtn');
+      const navFinalBtn = document.getElementById('navFinalBtn');
+      const floatingBtn = document.getElementById('floatingViewToggleBtn');
+
+      if (view === 'final') {
+        exploreEl.classList.add('hidden');
+        finalEl.classList.remove('hidden');
+
+        navFinalBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-[#2A2623] text-[#FAF7F2] shadow-sm flex items-center gap-2';
+        navExploreBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-[#F3ECE1] text-[#2A2623] border border-[#E6DDD0] hover:border-[#C98A8B] flex items-center gap-2';
+        if (floatingBtn) floatingBtn.textContent = '← Back to Explore All (88)';
+
+        renderFinalShortlistView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        finalEl.classList.add('hidden');
+        exploreEl.classList.remove('hidden');
+
+        navExploreBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-[#2A2623] text-[#FAF7F2] shadow-sm flex items-center gap-2';
+        navFinalBtn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-[#F3ECE1] text-[#2A2623] border border-[#E6DDD0] hover:border-[#C98A8B] flex items-center gap-2';
+        if (floatingBtn) floatingBtn.textContent = 'View Final Shortlist →';
+
+        renderCards();
+        updateMapMarkers(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function toggleMainView() {
+      switchMainView(state.mainView === 'explore' ? 'final' : 'explore');
+    }
+
+    function setShortlistGrouping(mode) {
+      state.shortlistGrouping = mode;
+      const areaBtn = document.getElementById('groupByAreaBtn');
+      const priorityBtn = document.getElementById('groupByPriorityBtn');
+      if (mode === 'area') {
+        areaBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-[#2A2623] text-[#FAF7F2]';
+        priorityBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-[#6E655F] border border-[#E6DDD0] hover:text-[#2A2623]';
+      } else {
+        priorityBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-[#2A2623] text-[#FAF7F2]';
+        areaBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-[#6E655F] border border-[#E6DDD0] hover:text-[#2A2623]';
+      }
+      renderFinalShortlistView();
+    }
+
+    function renderAreaTabs() {
+      const container = document.getElementById('areaTabs');
+      if (!container) return;
+      container.innerHTML = AREAS.map((area) => {
+        const isActive = state.selectedArea === area;
+        const meta = AREA_META[area];
+        const count = area === 'All Areas' ? EXPERIENCES.length : EXPERIENCES.filter((e) => e.area === area).length;
+        return `
+          <button
+            onclick="selectArea('${area.replace(/'/g, "\\'")}')"
+            class="whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium transition-all flex items-center gap-2 ${
+              isActive
+                ? 'bg-[#2A2623] text-[#FAF7F2] shadow-sm'
+                : 'bg-[#F3ECE1]/85 text-[#2A2623] hover:bg-[#F3ECE1] border border-[#E6DDD0]'
+            }"
+          >
+            <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${isActive ? '#E8C7C8' : meta.color}"></span>
+            <span>${meta.short}</span>
+            <span class="text-[10px] opacity-75">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectArea(area) {
+      state.selectedArea = area;
+      renderAreaTabs();
+      renderCards();
+      updateMapMarkers(true);
+    }
+
+    function handleFilterChange() {
+      state.searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+      state.honeymoonMin = document.getElementById('honeymoonFilter').value;
+      state.crowdFilter = document.getElementById('crowdFilter').value;
+      state.priorityFilter = document.getElementById('priorityFilter').value;
+      renderCards();
+      updateMapMarkers(false);
+    }
+
+    function resetFilters() {
+      state.selectedArea = 'All Areas';
+      state.searchQuery = '';
+      state.honeymoonMin = 'all';
+      state.crowdFilter = 'all';
+      state.priorityFilter = 'all';
+
+      document.getElementById('searchInput').value = '';
+      document.getElementById('honeymoonFilter').value = 'all';
+      document.getElementById('crowdFilter').value = 'all';
+      document.getElementById('priorityFilter').value = 'all';
+
+      renderAreaTabs();
+      renderCards();
+      updateMapMarkers(true);
+    }
+
+    function toggleShortlist(id) {
+      const current = getUserItem(id);
+      const nextShortlisted = !current.shortlisted;
+      const updatedEntry = {
+        ...current,
+        shortlisted: nextShortlisted,
+        priority: nextShortlisted && !current.priority ? 'Must Do' : !nextShortlisted ? '' : current.priority,
+      };
+      state.userItems[id] = updatedEntry;
+      saveState();
+      if (window.firebaseSyncBridge) {
+        window.firebaseSyncBridge.pushItemUpdate(state.roomCode, id, updatedEntry);
+      }
+      refreshAllViews(false);
+      showToast(nextShortlisted ? 'Added to shared shortlist' : 'Removed from shortlist');
+    }
+
+    function setPriority(id, priority) {
+      const current = getUserItem(id);
+      const nextPriority = current.priority === priority ? '' : priority;
+      const updatedEntry = {
+        ...current,
+        priority: nextPriority,
+        shortlisted: nextPriority === 'Must Do' || nextPriority === 'Maybe' ? true : nextPriority === 'Skip' ? false : current.shortlisted,
+      };
+      state.userItems[id] = updatedEntry;
+      saveState();
+      if (window.firebaseSyncBridge) {
+        window.firebaseSyncBridge.pushItemUpdate(state.roomCode, id, updatedEntry);
+      }
+      refreshAllViews(false);
+    }
+
+    let noteDebounceTimers = {};
+    function updateNote(id, value) {
+      const current = getUserItem(id);
+      const updatedEntry = {
+        ...current,
+        note: value,
+      };
+      state.userItems[id] = updatedEntry;
+      saveState();
+
+      clearTimeout(noteDebounceTimers[id]);
+      noteDebounceTimers[id] = setTimeout(() => {
+        if (window.firebaseSyncBridge) {
+          window.firebaseSyncBridge.pushItemUpdate(state.roomCode, id, updatedEntry);
+        }
+      }, 400);
+    }
+
+    function refreshAllViews(fitMapBounds = false) {
+      updateSummaryMetrics();
+      if (state.mainView === 'final') {
+        renderFinalShortlistView();
+      } else {
+        renderCards();
+        updateMapMarkers(fitMapBounds);
+      }
+    }
+
+    function calculateShortlistTotals() {
+      let mustDoCount = 0;
+      let maybeCount = 0;
+      let heartedCount = 0;
+      let totalActiveShortlisted = 0;
+      let perPersonSgd = 0;
+      let coupleSgd = 0;
+
+      EXPERIENCES.forEach((exp) => {
+        const uItem = getUserItem(exp.id);
+        if (uItem.shortlisted) heartedCount++;
+        if (isItemInFinalShortlist(uItem)) {
+          totalActiveShortlisted++;
+          if (uItem.priority === 'Must Do') mustDoCount++;
+          else if (uItem.priority === 'Maybe') maybeCount++;
+
+          const avgPerPerson = (exp.minSgd + exp.maxSgd) / 2;
+          perPersonSgd += avgPerPerson;
+          coupleSgd += avgPerPerson * 2;
+        }
+      });
+
+      const roundedPerPersonSgd = Math.round(perPersonSgd);
+      const roundedCoupleSgd = Math.round(coupleSgd);
+      const roundedPerPersonInr = Math.round(roundedPerPersonSgd * SGD_TO_INR);
+      const roundedCoupleInr = Math.round(roundedCoupleSgd * SGD_TO_INR);
+
+      return {
+        mustDoCount,
+        maybeCount,
+        heartedCount,
+        totalActiveShortlisted,
+        perPersonSgd: roundedPerPersonSgd,
+        perPersonInr: roundedPerPersonInr,
+        coupleSgd: roundedCoupleSgd,
+        coupleInr: roundedCoupleInr,
+      };
+    }
+
+    function updateSummaryMetrics() {
+      const stats = calculateShortlistTotals();
+
+      document.getElementById('mustDoCount').textContent = stats.mustDoCount;
+      document.getElementById('maybeCount').textContent = stats.maybeCount;
+      document.getElementById('navShortlistCount').textContent = stats.totalActiveShortlisted;
+      document.getElementById('floatShortlistCount').textContent = stats.totalActiveShortlisted;
+
+      document.getElementById('totalSgd').textContent = `S$${stats.coupleSgd.toLocaleString()}`;
+      document.getElementById('totalInr').textContent = `(₹${stats.coupleInr.toLocaleString('en-IN')})`;
+
+      document.getElementById('floatTotalSgd').textContent = `S$${stats.coupleSgd.toLocaleString()}`;
+      document.getElementById('floatTotalInr').textContent = `(₹${stats.coupleInr.toLocaleString('en-IN')})`;
+
+      // Update Final Shortlist Metric Cards
+      const finalTotalItemsEl = document.getElementById('finalTotalItems');
+      if (finalTotalItemsEl) {
+        finalTotalItemsEl.textContent = stats.totalActiveShortlisted;
+        document.getElementById('finalCountBreakdown').textContent =
+          `${stats.mustDoCount} Must Do • ${stats.maybeCount} Maybe • ${stats.heartedCount} Hearted`;
+        document.getElementById('finalCoupleSgd').textContent = `S$${stats.coupleSgd.toLocaleString()}`;
+        document.getElementById('finalCoupleInr').textContent = `≈ ₹${stats.coupleInr.toLocaleString('en-IN')} total for 2 adults`;
+        document.getElementById('finalPerPersonSgd').textContent = `S$${stats.perPersonSgd.toLocaleString()}`;
+        document.getElementById('finalPerPersonInr').textContent = `≈ ₹${stats.perPersonInr.toLocaleString('en-IN')} per adult`;
+
+        const pct = Math.min(100, Math.round((stats.coupleInr / TARGET_BUDGET_INR) * 100));
+        const remaining = TARGET_BUDGET_INR - stats.coupleInr;
+        document.getElementById('budgetPercentBadge').textContent = `${pct}% used`;
+        document.getElementById('budgetProgressBar').style.width = `${pct}%`;
+        document.getElementById('budgetRemainingText').textContent =
+          remaining >= 0
+            ? `₹${remaining.toLocaleString('en-IN')} remaining`
+            : `₹${Math.abs(remaining).toLocaleString('en-IN')} over budget`;
+      }
+    }
+
+    function renderFinalShortlistView() {
+      updateSummaryMetrics();
+      const container = document.getElementById('finalShortlistGroups');
+      if (!container) return;
+
+      const shortlistedExperiences = EXPERIENCES.filter((exp) => isItemInFinalShortlist(getUserItem(exp.id)));
+
+      if (shortlistedExperiences.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-20 px-6 bg-[#F3ECE1]/60 rounded-3xl border border-[#E6DDD0]">
+            <p class="font-serif text-2xl text-[#2A2623]">Your shared shortlist is empty</p>
+            <p class="text-sm text-[#6E655F] mt-2 max-w-md mx-auto">
+              Heart any experience or mark it as “Must Do” or “Maybe” in the Explore All view to build your live honeymoon budget &amp; itinerary.
+            </p>
+            <button onclick="switchMainView('explore')" class="mt-5 px-6 py-2.5 rounded-xl bg-[#C98A8B] text-white text-xs font-medium hover:bg-[#B37273] transition-colors">
+              Explore All 88 Experiences
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      let groups = [];
+      if (state.shortlistGrouping === 'priority') {
+        const mustDos = shortlistedExperiences.filter((e) => getUserItem(e.id).priority === 'Must Do');
+        const maybes = shortlistedExperiences.filter((e) => getUserItem(e.id).priority !== 'Must Do');
+        if (mustDos.length) groups.push({ title: 'Must Do Priorities', color: '#7D9B8A', items: mustDos });
+        if (maybes.length) groups.push({ title: 'Maybe / Flexible Options', color: '#C98A8B', items: maybes });
+      } else {
+        AREAS.filter((a) => a !== 'All Areas').forEach((area) => {
+          const items = shortlistedExperiences.filter((e) => e.area === area);
+          if (items.length) {
+            groups.push({ title: area, color: AREA_META[area].color, items });
+          }
+        });
+      }
+
+      container.innerHTML = groups
+        .map((group) => {
+          const groupCoupleSgd = Math.round(
+            group.items.reduce((acc, item) => acc + ((item.minSgd + item.maxSgd) / 2) * 2, 0)
+          );
+          const groupCoupleInr = Math.round(groupCoupleSgd * SGD_TO_INR);
+
+          return `
+            <div class="bg-white border border-[#E6DDD0] rounded-3xl overflow-hidden shadow-[0_4px_20px_rgba(42,38,35,0.03)]">
+              <div class="px-6 py-4 bg-[#F3ECE1]/80 border-b border-[#E6DDD0] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full" style="background-color: ${group.color}"></span>
+                  <h3 class="font-serif text-xl font-medium text-[#2A2623]">${group.title}</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#E6DDD0] text-xs text-[#6E655F]">
+                    ${group.items.length} ${group.items.length === 1 ? 'item' : 'items'}
+                  </span>
+                </div>
+                <div class="text-xs font-medium text-[#2A2623]">
+                  Subtotal (2 Adults): <strong class="font-serif text-base">S$${groupCoupleSgd.toLocaleString()}</strong>
+                  <span class="text-[#6E655F]">(₹${groupCoupleInr.toLocaleString('en-IN')})</span>
+                </div>
+              </div>
+
+              <div class="divide-y divide-[#E6DDD0]">
+                ${group.items
+                  .map((item) => {
+                    const uItem = getUserItem(item.id);
+                    const statusLabel = uItem.priority || 'Hearted';
+                    const statusBadgeClass =
+                      statusLabel === 'Must Do'
+                        ? 'bg-[#7D9B8A] text-white'
+                        : statusLabel === 'Maybe'
+                        ? 'bg-[#C98A8B] text-white'
+                        : 'bg-[#F3ECE1] text-[#2A2623] border border-[#E6DDD0]';
+
+                    return `
+                      <div class="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        <div class="flex items-start gap-4 flex-1">
+                          <img
+                            src="${item.image}"
+                            alt="${item.title}"
+                            onerror="this.onerror=null; this.src='${item.fallback}';"
+                            class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover bg-[#F3ECE1] shrink-0 border border-[#E6DDD0]"
+                          />
+                          <div class="space-y-1.5 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium ${statusBadgeClass}">
+                                ${statusLabel}
+                              </span>
+                              <span class="text-[11px] text-[#6E655F]">${item.area} • ${item.category}</span>
+                              <span class="text-[11px] text-[#B37273] font-medium">♥ ${item.honeymoonRating}/5</span>
+                            </div>
+
+                            <h4 class="font-serif text-lg sm:text-xl font-medium text-[#2A2623]">${item.title}</h4>
+                            <p class="text-xs text-[#6E655F] leading-relaxed">${item.description}</p>
+
+                            <!-- Inline Editable Note -->
+                            <div class="pt-1.5">
+                              <input
+                                type="text"
+                                data-note-id="${item.id}"
+                                value="${(uItem.note || '').replace(/"/g, '&quot;')}"
+                                oninput="updateNote('${item.id}', this.value)"
+                                placeholder="Add shared itinerary notes, timings, or booking reminders..."
+                                class="w-full px-3 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#E6DDD0] text-xs text-[#2A2623] placeholder:text-[#6E655F]/60 focus:outline-none focus:border-[#C98A8B]"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Cost & Quick Status Controls -->
+                        <div class="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-[#E6DDD0] shrink-0">
+                          <div class="lg:text-right">
+                            <p class="text-[11px] uppercase tracking-wider text-[#6E655F]">2 Adults Est.</p>
+                            <p class="font-serif text-lg font-semibold text-[#2A2623]">${formatCoupleCostLabel(item)}</p>
+                            <p class="text-[11px] text-[#6E655F]">Per person: ${item.costDisplay} (${formatInrPerPerson(item)})</p>
+                          </div>
+
+                          <div class="no-print flex items-center gap-1.5">
+                            <button
+                              onclick="setPriority('${item.id}', 'Must Do')"
+                              class="px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors ${
+                                uItem.priority === 'Must Do'
+                                  ? 'bg-[#7D9B8A] text-white border-[#7D9B8A]'
+                                  : 'bg-white text-[#6E655F] border-[#E6DDD0] hover:border-[#2A2623]/40'
+                              }"
+                            >
+                              Must Do
+                            </button>
+                            <button
+                              onclick="setPriority('${item.id}', 'Maybe')"
+                              class="px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors ${
+                                uItem.priority === 'Maybe'
+                                  ? 'bg-[#C98A8B] text-white border-[#C98A8B]'
+                                  : 'bg-white text-[#6E655F] border-[#E6DDD0] hover:border-[#2A2623]/40'
+                              }"
+                            >
+                              Maybe
+                            </button>
+                            <button
+                              onclick="toggleShortlist('${item.id}')"
+                              title="Remove from shortlist"
+                              class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#FAF7F2] text-[#6E655F] border border-[#E6DDD0] hover:text-[#2A2623] hover:border-[#C98A8B]"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderHearts(rating) {
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        if (rating >= i) {
+          html += `<svg class="w-3.5 h-3.5 text-[#C98A8B] inline" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        } else if (rating >= i - 0.5) {
+          html += `<svg class="w-3.5 h-3.5 text-[#C98A8B] inline" fill="currentColor" viewBox="0 0 24 24" opacity="0.55"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        } else {
+          html += `<svg class="w-3.5 h-3.5 text-[#E6DDD0] inline" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        }
+      }
+      return html;
+    }
+
+    function getCrowdBadgeClasses(level) {
+      switch (level) {
+        case 'Low':
+          return 'bg-[#EBF1ED] text-[#4B6B59] border-[#7D9B8A]/30';
+        case 'Moderate':
+          return 'bg-[#F3ECE1] text-[#6E5D46] border-[#D9CCB8]';
+        case 'High':
+          return 'bg-[#F6E6E2] text-[#96584D] border-[#E3C1B9]';
+        default:
+          return 'bg-[#F3ECE1] text-[#2A2623] border-[#E6DDD0]';
+      }
+    }
+
+    function getFilteredExperiences() {
+      return EXPERIENCES.filter((item) => {
+        const uItem = getUserItem(item.id);
+
+        if (state.selectedArea !== 'All Areas' && item.area !== state.selectedArea) {
+          return false;
+        }
+        if (state.honeymoonMin !== 'all' && item.honeymoonRating < parseFloat(state.honeymoonMin)) {
+          return false;
+        }
+        if (state.crowdFilter !== 'all' && item.crowdLevel !== state.crowdFilter) {
+          return false;
+        }
+        if (state.priorityFilter !== 'all') {
+          if (state.priorityFilter === 'Unrated') {
+            if (uItem.priority) return false;
+          } else if (uItem.priority !== state.priorityFilter) {
+            return false;
+          }
+        }
+        if (state.searchQuery) {
+          const haystack = `${item.title} ${item.category} ${item.description} ${item.area} ${item.honeymoonNote} ${uItem.note}`.toLowerCase();
+          if (!haystack.includes(state.searchQuery)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      const emptyState = document.getElementById('emptyState');
+      if (!grid || !emptyState) return;
+
+      const filtered = getFilteredExperiences();
+      document.getElementById('visibleCount').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const uItem = getUserItem(item.id);
+          const isShortlisted = uItem.shortlisted;
+          const areaMeta = AREA_META[item.area] || { short: item.area, color: '#C98A8B' };
+
+          return `
+            <article id="card-${item.id}" class="activity-card group bg-white rounded-3xl border ${
+              isShortlisted ? 'border-[#C98A8B] shadow-[0_10px_30px_rgba(201,138,139,0.14)]' : 'border-[#E6DDD0] shadow-[0_4px_20px_rgba(42,38,35,0.03)]'
+            } overflow-hidden flex flex-col justify-between transition-all duration-300">
+
+              <div>
+                <!-- Image Header with Illustrated SVG Fallback -->
+                <div class="relative h-52 w-full overflow-hidden bg-[#F3ECE1]">
+                  <img
+                    src="${item.image}"
+                    alt="${item.title}"
+                    loading="lazy"
+                    onerror="this.onerror=null; this.src='${item.fallback}';"
+                    class="card-img w-full h-full object-cover"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#2A2623]/60 via-transparent to-[#2A2623]/15"></div>
+
+                  <!-- Area Pill + Category + Locate on Map -->
+                  <div class="absolute top-3.5 left-3.5 right-14 flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full bg-[#FAF7F2]/95 text-[11px] font-medium text-[#2A2623] shadow-xs inline-flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full" style="background-color: ${areaMeta.color}"></span>
+                      ${areaMeta.short}
+                    </span>
+                    <button
+                      onclick="locateOnMap('${item.id}')"
+                      title="Locate on interactive map"
+                      class="px-2.5 py-1 rounded-full bg-[#2A2623]/85 hover:bg-[#2A2623] text-[#FAF7F2] text-[10px] font-medium shadow-xs inline-flex items-center gap-1 transition-colors"
+                    >
+                      <svg class="w-3 h-3 text-[#C98A8B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                      <span>Locate on Map</span>
+                    </button>
+                  </div>
+
+                  <!-- Shortlist Heart Toggle -->
+                  <button
+                    onclick="toggleShortlist('${item.id}')"
+                    aria-label="${isShortlisted ? 'Remove from shortlist' : 'Add to shortlist'}"
+                    class="absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-md ${
+                      isShortlisted
+                        ? 'bg-[#C98A8B] text-white scale-105'
+                        : 'bg-[#FAF7F2]/95 text-[#2A2623] hover:bg-white'
+                    }"
+                  >
+                    <svg class="w-5 h-5" fill="${isShortlisted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </button>
+
+                  <!-- Dual Cost Pill (Per Person + 2 Adults) -->
+                  <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white">
+                    <span class="px-2.5 py-1 rounded-lg bg-[#2A2623]/85 text-[11px] font-medium">
+                      ${item.costDisplay} (${formatInrPerPerson(item)}) / person • 2 Adults: ${formatCoupleCostLabel(item)}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-5 sm:p-6">
+                  <div class="text-[11px] uppercase tracking-wider text-[#6E655F] font-medium mb-1">${item.category}</div>
+                  <h3 class="font-serif text-xl font-medium text-[#2A2623] leading-snug">
+                    ${item.title}
+                  </h3>
+                  <p class="mt-2 text-sm text-[#6E655F] leading-relaxed">
+                    ${item.description}
+                  </p>
+
+                  <!-- Ratings Matrix -->
+                  <div class="mt-4 pt-4 border-t border-[#E6DDD0] space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <span class="text-[11px] uppercase tracking-wider text-[#6E655F] font-medium block">Honeymoon Suitability</span>
+                        <p class="text-xs text-[#2A2623]/85 mt-0.5">${item.honeymoonNote}</p>
+                      </div>
+                      <div class="shrink-0 text-right">
+                        <div class="flex items-center justify-end gap-0.5">${renderHearts(item.honeymoonRating)}</div>
+                        <span class="text-[11px] font-semibold text-[#B37273]">${item.honeymoonRating}/5</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-1">
+                      <div class="flex items-center gap-2">
+                        <span class="text-[11px] uppercase tracking-wider text-[#6E655F] font-medium">Crowd:</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${getCrowdBadgeClasses(item.crowdLevel)}">
+                          ${item.crowdLevel}
+                        </span>
+                      </div>
+                      <span class="text-[11px] text-[#6E655F] text-right">Best: ${item.bestTime}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Unified Shared Shortlisting Footer (No Profile Attribution) -->
+              <div class="px-5 sm:px-6 pb-5 pt-3 bg-[#F3ECE1]/60 border-t border-[#E6DDD0] space-y-3">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-[11px] font-medium text-[#6E655F]">Status:</span>
+                  <div class="flex items-center gap-1.5">
+                    ${['Must Do', 'Maybe', 'Skip']
+                      .map((tag) => {
+                        const active = uItem.priority === tag;
+                        let activeStyle = 'bg-[#2A2623] text-[#FAF7F2] border-[#2A2623]';
+                        if (active && tag === 'Must Do') activeStyle = 'bg-[#7D9B8A] text-white border-[#7D9B8A]';
+                        if (active && tag === 'Maybe') activeStyle = 'bg-[#C98A8B] text-white border-[#C98A8B]';
+                        if (active && tag === 'Skip') activeStyle = 'bg-[#6E655F] text-white border-[#6E655F]';
+
+                        return `
+                          <button
+                            onclick="setPriority('${item.id}', '${tag}')"
+                            class="px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-all ${
+                              active ? activeStyle : 'bg-white text-[#6E655F] border-[#E6DDD0] hover:border-[#2A2623]/40'
+                            }"
+                          >
+                            ${tag}
+                          </button>
+                        `;
+                      })
+                      .join('')}
+                  </div>
+                </div>
+
+                <div>
+                  <textarea
+                    rows="1"
+                    data-note-id="${item.id}"
+                    oninput="updateNote('${item.id}', this.value)"
+                    placeholder="Shared note (visible to everyone with the link)..."
+                    class="w-full px-3 py-1.5 rounded-xl bg-white/95 border border-[#E6DDD0] text-xs text-[#2A2623] placeholder:text-[#6E655F]/60 focus:outline-none focus:border-[#C98A8B] resize-none"
+                  >${uItem.note || ''}</textarea>
+                </div>
+              </div>
+
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // INTERACTIVE MAP ENGINE (Instant Vector SVG Map + Non-blocking Leaflet)
+    // =========================================================================
+    let mapInstance = null;
+    let markersLayer = null;
+    let markersById = {};
+    let isMapVisible = true;
+    let usingFallbackMap = true;
+    let tileErrorCount = 0;
+
+    const SINGAPORE_BOUNDS = [
+      [1.225, 103.695],
+      [1.455, 104.035],
+    ];
+
+    function initMap() {
+      renderMapLegend();
+      renderSvgFallbackMap();
+      loadLeafletInBackground();
+    }
+
+    function loadLeafletInBackground() {
+      if (typeof L !== 'undefined') {
+        mountLeafletMap();
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script.async = true;
+      script.onload = () => {
+        if (typeof L !== 'undefined') {
+          mountLeafletMap();
+        }
+      };
+      script.onerror = () => {};
+      document.head.appendChild(script);
+    }
+
+    // Mount Leaflet using keyless Esri ArcGIS World Street Map (no Referer 403 blocks) + automatic SVG fallback
+    function mountLeafletMap() {
+      try {
+        if (mapInstance || typeof L === 'undefined') return;
+        mapInstance = L.map('singaporeMap', {
+          zoomControl: true,
+          scrollWheelZoom: false,
+        });
+
+        tileErrorCount = 0;
+        const esriLayer = L.tileLayer(
+          'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+          {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 18,
+            referrerPolicy: 'no-referrer-when-downgrade',
+          }
+        );
+
+        esriLayer.on('tileerror', () => {
+          tileErrorCount++;
+          if (tileErrorCount >= 3 && !usingFallbackMap) {
+            usingFallbackMap = true;
+            document.getElementById('singaporeMap').classList.add('hidden');
+            document.getElementById('svgFallbackMap').classList.remove('hidden');
+            const modeBtn = document.getElementById('toggleMapModeBtn');
+            if (modeBtn) modeBtn.textContent = 'Street Map View';
+            renderSvgFallbackMap();
+          }
+        });
+
+        esriLayer.addTo(mapInstance);
+
+        markersLayer = L.layerGroup().addTo(mapInstance);
+
+        usingFallbackMap = false;
+        document.getElementById('svgFallbackMap').classList.add('hidden');
+        document.getElementById('singaporeMap').classList.remove('hidden');
+        const modeBtn = document.getElementById('toggleMapModeBtn');
+        if (modeBtn) modeBtn.textContent = 'Vector Map View';
+
+        setTimeout(() => {
+          if (mapInstance) {
+            mapInstance.invalidateSize();
+            updateMapMarkers(true);
+          }
+        }, 50);
+      } catch (e) {
+        usingFallbackMap = true;
+      }
+    }
+
+    function toggleMapMode() {
+      const osmDiv = document.getElementById('singaporeMap');
+      const svgDiv = document.getElementById('svgFallbackMap');
+      const modeBtn = document.getElementById('toggleMapModeBtn');
+
+      if (!usingFallbackMap) {
+        usingFallbackMap = true;
+        osmDiv.classList.add('hidden');
+        svgDiv.classList.remove('hidden');
+        if (modeBtn) modeBtn.textContent = 'Street Map View';
+        renderSvgFallbackMap();
+      } else {
+        if (mapInstance) {
+          usingFallbackMap = false;
+          svgDiv.classList.add('hidden');
+          osmDiv.classList.remove('hidden');
+          if (modeBtn) modeBtn.textContent = 'Vector Map View';
+          setTimeout(() => {
+            mapInstance.invalidateSize();
+            updateMapMarkers(true);
+          }, 50);
+        } else if (typeof L !== 'undefined') {
+          mountLeafletMap();
+        } else {
+          showToast('Using built-in Singapore vector map');
+        }
+      }
+    }
+
+    function renderMapLegend() {
+      const legend = document.getElementById('mapLegend');
+      if (!legend) return;
+      const districtKeys = AREAS.filter((a) => a !== 'All Areas');
+      legend.innerHTML =
+        districtKeys
+          .map((area) => {
+            const meta = AREA_META[area];
+            return `
+              <button onclick="selectArea('${area.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 hover:text-[#2A2623] transition-colors">
+                <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: ${meta.color}"></span>
+                <span>${meta.short}</span>
+              </button>
+            `;
+          })
+          .join('') +
+        `<span class="ml-auto inline-flex items-center gap-1 text-[#B37273] font-medium">♥ Larger pin = Shortlisted</span>`;
+    }
+
+    function renderSvgFallbackMap(highlightId = null) {
+      const container = document.getElementById('svgFallbackMap');
+      if (!container) return;
+
+      const filtered = getFilteredExperiences();
+      const activeAreaMeta = AREA_META[state.selectedArea] || AREA_META['All Areas'];
+      document.getElementById('mapAreaTitle').textContent =
+        state.selectedArea === 'All Areas' ? 'All Singapore' : activeAreaMeta.short;
+      document.getElementById('mapZoneDot').style.backgroundColor = activeAreaMeta.color;
+
+      let minLat = 1.225, maxLat = 1.455, minLng = 103.695, maxLng = 104.035;
+      if (state.selectedArea !== 'All Areas' && filtered.length > 0) {
+        const lats = filtered.map((f) => f.lat);
+        const lngs = filtered.map((f) => f.lng);
+        minLat = Math.min(...lats) - 0.015;
+        maxLat = Math.max(...lats) + 0.015;
+        minLng = Math.min(...lngs) - 0.02;
+        maxLng = Math.max(...lngs) + 0.02;
+      }
+
+      const project = (lat, lng) => {
+        const x = ((lng - minLng) / (maxLng - minLng)) * 920 + 40;
+        const y = 290 - (((lat - minLat) / (maxLat - minLat)) * 250 + 20);
+        return { x, y };
+      };
+
+      const islandOutline = [
+        [1.445, 103.78], [1.435, 103.85], [1.415, 103.92], [1.39, 103.99],
+        [1.35, 104.00], [1.31, 103.96], [1.29, 103.87], [1.265, 103.83],
+        [1.275, 103.76], [1.32, 103.70], [1.39, 103.71], [1.43, 103.74]
+      ].map(([la, ln]) => {
+        const p = project(la, ln);
+        return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+      }).join(' ');
+
+      const sentosaOutline = [
+        [1.258, 103.808], [1.259, 103.825], [1.244, 103.838], [1.242, 103.824], [1.252, 103.811]
+      ].map(([la, ln]) => {
+        const p = project(la, ln);
+        return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+      }).join(' ');
+
+      const pinsSvg = filtered.map((item) => {
+        const p = project(item.lat, item.lng);
+        const uItem = getUserItem(item.id);
+        const areaMeta = AREA_META[item.area] || { color: '#C98A8B' };
+        const fill = uItem.shortlisted ? '#C98A8B' : areaMeta.color;
+        const r = highlightId === item.id ? 10 : uItem.shortlisted ? 7.5 : 5.5;
+        return `
+          <g style="cursor:pointer;" onclick="scrollToCard('${item.id}')">
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FAF7F2" stroke-width="2">
+              <title>${item.title} (${item.costDisplay}) — Click to jump to card</title>
+            </circle>
+          </g>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 1000 310" class="w-full h-full">
+          <rect width="1000" height="310" fill="#E8EEF0"/>
+          <polygon points="${islandOutline}" fill="#F6F2E9" stroke="#D5CCB8" stroke-width="2.5"/>
+          <polygon points="${sentosaOutline}" fill="#F6F2E9" stroke="#D5CCB8" stroke-width="2"/>
+          ${pinsSvg}
+        </svg>
+      `;
+    }
+
+    function updateMapMarkers(shouldFitBounds = false) {
+      if (usingFallbackMap) {
+        renderSvgFallbackMap();
+        return;
+      }
+      if (!mapInstance || !markersLayer) return;
+
+      try {
+        markersLayer.clearLayers();
+        markersById = {};
+
+        const filtered = getFilteredExperiences();
+        const activeAreaMeta = AREA_META[state.selectedArea] || AREA_META['All Areas'];
+
+        document.getElementById('mapAreaTitle').textContent =
+          state.selectedArea === 'All Areas' ? 'All Singapore' : activeAreaMeta.short;
+        document.getElementById('mapZoneDot').style.backgroundColor = activeAreaMeta.color;
+
+        const latLngs = [];
+
+        filtered.forEach((item) => {
+          if (typeof item.lat !== 'number' || typeof item.lng !== 'number') return;
+
+          const uItem = getUserItem(item.id);
+          const areaMeta = AREA_META[item.area] || { color: '#C98A8B', short: item.area };
+          const pinColor = uItem.shortlisted ? '#C98A8B' : areaMeta.color;
+          const size = uItem.shortlisted ? 22 : 16;
+
+          const icon = L.divIcon({
+            className: '',
+            html: `<div class="custom-map-pin" style="width:${size}px;height:${size}px;background:${pinColor};${
+              uItem.shortlisted ? 'box-shadow:0 0 0 3px rgba(201,138,139,0.35), 0 3px 10px rgba(42,38,35,0.3);' : ''
+            }">${uItem.shortlisted ? '<span style="color:#fff;font-size:10px;line-height:1;">♥</span>' : ''}</div>`,
+            iconSize: [size, size],
+            iconAnchor: [size / 2, size / 2],
+            popupAnchor: [0, -size / 2],
+          });
+
+          const marker = L.marker([item.lat, item.lng], { icon });
+
+          const popupHtml = `
+            <div style="min-width:210px;max-width:250px;padding:2px;">
+              <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#6E655F;margin-bottom:3px;">
+                ${areaMeta.short} • ${item.category}
+              </div>
+              <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:#2A2623;line-height:1.25;margin-bottom:6px;">
+                ${item.title}
+              </div>
+              <div style="font-size:12px;color:#2A2623;margin-bottom:4px;">
+                <strong>Cost:</strong> ${item.costDisplay} (${formatInrPerPerson(item)})
+              </div>
+              <div style="font-size:12px;color:#C98A8B;margin-bottom:10px;">
+                <strong>Honeymoon:</strong> ${item.honeymoonRating}/5 ♥ • Crowd: ${item.crowdLevel}
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button
+                  onclick="scrollToCard('${item.id}')"
+                  style="flex:1;background:#2A2623;color:#FAF7F2;border:none;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:500;cursor:pointer;"
+                >
+                  Scroll to Card
+                </button>
+                <button
+                  onclick="toggleShortlist('${item.id}')"
+                  style="background:${uItem.shortlisted ? '#C98A8B' : '#F3ECE1'};color:${
+            uItem.shortlisted ? '#FFFFFF' : '#2A2623'
+          };border:1px solid #E6DDD0;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:500;cursor:pointer;"
+                >
+                  ${uItem.shortlisted ? '♥ Saved' : '♡ Save'}
+                </button>
+              </div>
+            </div>
+          `;
+
+          marker.bindPopup(popupHtml);
+          marker.addTo(markersLayer);
+          markersById[item.id] = marker;
+          latLngs.push([item.lat, item.lng]);
+        });
+
+        if (shouldFitBounds) {
+          if (state.selectedArea === 'All Areas' || latLngs.length === 0) {
+            mapInstance.fitBounds(SINGAPORE_BOUNDS, { padding: [18, 18] });
+          } else if (latLngs.length === 1) {
+            mapInstance.flyTo(latLngs[0], 15, { duration: 0.7 });
+          } else {
+            mapInstance.flyToBounds(latLngs, { padding: [36, 36], maxZoom: 15, duration: 0.7 });
+          }
+        }
+      } catch (e) {}
+    }
+
+    function resetMapZoom() {
+      updateMapMarkers(true);
+    }
+
+    function toggleMapVisibility() {
+      const wrapper = document.getElementById('mapWrapper');
+      const label = document.getElementById('toggleMapLabel');
+      isMapVisible = !isMapVisible;
+
+      if (isMapVisible) {
+        wrapper.classList.remove('hidden');
+        label.textContent = 'Hide Map';
+        if (mapInstance && !usingFallbackMap) {
+          setTimeout(() => {
+            mapInstance.invalidateSize();
+            updateMapMarkers(true);
+          }, 50);
+        }
+      } else {
+        wrapper.classList.add('hidden');
+        label.textContent = 'Show Map';
+      }
+    }
+
+    function locateOnMap(id) {
+      const item = EXPERIENCES.find((e) => e.id === id);
+      if (!item) return;
+
+      if (!isMapVisible) {
+        toggleMapVisibility();
+      }
+
+      document.getElementById('mapSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      if (usingFallbackMap) {
+        renderSvgFallbackMap(id);
+        return;
+      }
+
+      if (!mapInstance) return;
+      setTimeout(() => {
+        mapInstance.invalidateSize();
+        mapInstance.flyTo([item.lat, item.lng], 15, { duration: 0.75 });
+        const marker = markersById[id];
+        if (marker) {
+          setTimeout(() => marker.openPopup(), 450);
+        }
+      }, 150);
+    }
+
+    function scrollToCard(id) {
+      const card = document.getElementById(`card-${id}`);
+      if (!card) return;
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('ring-2', 'ring-[#C98A8B]');
+      setTimeout(() => {
+        card.classList.remove('ring-2', 'ring-[#C98A8B]');
+      }, 1800);
+    }
+
+    // Build Clean Formatted Itinerary & Cost Breakdown String
+    function generateFormattedItineraryText() {
+      const stats = calculateShortlistTotals();
+      const mustDos = [];
+      const maybes = [];
+
+      EXPERIENCES.forEach((exp) => {
+        const uItem = getUserItem(exp.id);
+        if (isItemInFinalShortlist(uItem)) {
+          const noteStr = uItem.note ? ` — Note: "${uItem.note}"` : '';
+          const line = `• ${exp.title} (${exp.area}) | 2 Adults: ${formatCoupleCostLabel(exp)}${noteStr}`;
+          if (uItem.priority === 'Maybe') maybes.push(line);
+          else mustDos.push(line);
+        }
+      });
+
+      return [
+        `🇸🇬 SINGAPORE HONEYMOON EDIT — MARCH 2027`,
+        `Total Shortlisted: ${stats.totalActiveShortlisted} (${stats.mustDoCount} Must Do, ${stats.maybeCount} Maybe)`,
+        `Est. Total Cost (2 Adults): S$${stats.coupleSgd.toLocaleString()} (₹${stats.coupleInr.toLocaleString('en-IN')})`,
+        `Est. Per-Person Cost: S$${stats.perPersonSgd.toLocaleString()} (₹${stats.perPersonInr.toLocaleString('en-IN')})`,
+        `Budget Check vs ₹4,00,000: ${
+          TARGET_BUDGET_INR - stats.coupleInr >= 0
+            ? `₹${(TARGET_BUDGET_INR - stats.coupleInr).toLocaleString('en-IN')} remaining`
+            : `₹${Math.abs(TARGET_BUDGET_INR - stats.coupleInr).toLocaleString('en-IN')} over budget`
+        }`,
+        ``,
+        `❤️ MUST DO (${mustDos.length}):`,
+        mustDos.length ? mustDos.join('\n') : '• None selected yet',
+        ``,
+        `✨ MAYBE (${maybes.length}):`,
+        maybes.length ? maybes.join('\n') : '• None selected yet',
+      ].join('\n');
+    }
+
+    function copyCleanItineraryBreakdown() {
+      const text = generateFormattedItineraryText();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Clean itinerary & cost breakdown copied!');
+      } catch (e) {
+        showToast('Copied to clipboard');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // Share & Sync Modal Logic
+    function openShareModal() {
+      syncUrlHash();
+      document.getElementById('shareSummaryText').value = generateFormattedItineraryText();
+      document.getElementById('roomCodeInput').value = state.roomCode;
+
+      const encoded = encodeCompactState(state.userItems);
+      document.getElementById('syncCodeOutput').value = encoded;
+      document.getElementById('statefulUrlOutput').value = window.location.href;
+
+      try {
+        const existingCustom = localStorage.getItem(CUSTOM_FB_STORAGE_KEY) || '';
+        document.getElementById('customFirebaseConfigInput').value = existingCustom;
+      } catch (e) {}
+
+      document.getElementById('shareModal').classList.remove('hidden');
+    }
+
+    function switchRoomFromModal() {
+      const rawCode = document.getElementById('roomCodeInput').value.trim().toUpperCase();
+      if (!rawCode) {
+        showToast('Please enter a Room Code');
+        return;
+      }
+      const cleanCode = rawCode.replace(/[^A-Z0-9_-]/g, '-');
+      state.roomCode = cleanCode;
+      try {
+        localStorage.setItem(ROOM_STORAGE_KEY, cleanCode);
+      } catch (e) {}
+
+      document.getElementById('roomCodeInput').value = cleanCode;
+      const headerRoomEl = document.getElementById('headerRoomCode');
+      if (headerRoomEl) headerRoomEl.textContent = cleanCode;
+
+      if (window.firebaseSyncBridge && window.firebaseSyncBridge.connected) {
+        window.firebaseSyncBridge.subscribeToRoom(cleanCode);
+        showToast(`Joined live room: ${cleanCode}`);
+      } else {
+        showToast(`Room set to ${cleanCode}`);
+      }
+    }
+
+    function saveCustomFirebaseConfig() {
+      const raw = document.getElementById('customFirebaseConfigInput').value.trim();
+      if (!raw) {
+        showToast('Paste a valid Firebase config JSON first');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey || !parsed.projectId) {
+          showToast('JSON must include apiKey and projectId');
+          return;
+        }
+        localStorage.setItem(CUSTOM_FB_STORAGE_KEY, JSON.stringify(parsed));
+        if (window.firebaseSyncBridge) {
+          window.firebaseSyncBridge.init();
+        }
+        showToast('Connecting to your Firebase project...');
+      } catch (e) {
+        showToast('Invalid JSON format — check brackets and quotes');
+      }
+    }
+
+    function clearCustomFirebaseConfig() {
+      try {
+        localStorage.removeItem(CUSTOM_FB_STORAGE_KEY);
+      } catch (e) {}
+      document.getElementById('customFirebaseConfigInput').value = '';
+      if (window.firebaseSyncBridge) {
+        window.firebaseSyncBridge.init();
+      }
+      showToast('Reset to default configuration');
+    }
+
+    function closeShareModal() {
+      document.getElementById('shareModal').classList.add('hidden');
+    }
+
+    function openImportModal() {
+      document.getElementById('importCodeInput').value = '';
+      document.getElementById('importModal').classList.remove('hidden');
+    }
+
+    function closeImportModal() {
+      document.getElementById('importModal').classList.add('hidden');
+    }
+
+    function applySyncCode() {
+      const code = document.getElementById('importCodeInput').value.trim();
+      if (!code) {
+        showToast('Please paste a sync code first');
+        return;
+      }
+      try {
+        const parsedItems = decodeCompactState(code);
+        Object.entries(parsedItems).forEach(([id, itemObj]) => {
+          state.userItems[id] = itemObj;
+          if (window.firebaseSyncBridge && window.firebaseSyncBridge.connected) {
+            window.firebaseSyncBridge.pushItemUpdate(state.roomCode, id, itemObj);
+          }
+        });
+        saveState();
+        refreshAllViews(false);
+        closeImportModal();
+        showToast('Selections & notes loaded successfully!');
+      } catch (err) {
+        showToast('Invalid sync code format');
+      }
+    }
+
+    function copyTextElement(elementId, successMsg) {
+      const el = document.getElementById(elementId);
+      el.select();
+      el.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Copied!');
+      }
+    }
+
+    function copyStatefulUrl() {
+      syncUrlHash();
+      document.getElementById('statefulUrlOutput').value = window.location.href;
+      copyTextElement('statefulUrlOutput', 'Shareable link with all selections copied!');
+    }
+
+    function copyFormattedSummary() {
+      copyTextElement('shareSummaryText', 'Itinerary & cost breakdown copied!');
+    }
+
+    function copySyncCode() {
+      copyTextElement('syncCodeOutput', 'Sync code copied!');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // NON-BLOCKING BACKGROUND FIREBASE COMPAT LOADER
+    // =========================================================================
+    window.firebaseSyncBridge = {
+      db: null,
+      auth: null,
+      user: null,
+      unsubscribeRoom: null,
+      connected: false,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'sg-honeymoon-2027',
+
+      getActiveConfig() {
+        try {
+          const customRaw = localStorage.getItem(CUSTOM_FB_STORAGE_KEY);
+          if (customRaw) {
+            const parsed = JSON.parse(customRaw);
+            if (parsed && parsed.apiKey && parsed.projectId) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          try {
+            return typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          } catch (e) {}
+        }
+        return null;
+      },
+
+      loadScriptWithTimeout(src, timeoutMs) {
+        return new Promise((resolve, reject) => {
+          const timer = setTimeout(() => reject(new Error('Script load timeout: ' + src)), timeoutMs);
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = () => {
+            clearTimeout(timer);
+            resolve();
+          };
+          s.onerror = () => {
+            clearTimeout(timer);
+            reject(new Error('Script load failed: ' + src));
+          };
+          document.head.appendChild(s);
+        });
+      },
+
+      async init() {
+        const config = this.getActiveConfig();
+        if (!config || !config.apiKey) {
+          this.connected = false;
+          updateSyncStatusUI(false, 'Shared State Ready');
+          return;
+        }
+
+        try {
+          if (typeof window.firebase === 'undefined') {
+            await this.loadScriptWithTimeout('https://www.gstatic.com/firebasejs/11.6.1/firebase-app-compat.js', 3000);
+            await Promise.all([
+              this.loadScriptWithTimeout('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth-compat.js', 3000),
+              this.loadScriptWithTimeout('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore-compat.js', 3000),
+            ]);
+          }
+
+          if (window.firebase.apps && window.firebase.apps.length > 0) {
+            for (const existingApp of window.firebase.apps) {
+              await existingApp.delete();
+            }
+          }
+
+          window.firebase.initializeApp(config);
+          this.auth = window.firebase.auth();
+          this.db = window.firebase.firestore();
+
+          const authPromise =
+            typeof __initial_auth_token !== 'undefined' &&
+            __initial_auth_token &&
+            !localStorage.getItem(CUSTOM_FB_STORAGE_KEY)
+              ? this.auth.signInWithCustomToken(__initial_auth_token)
+              : this.auth.signInAnonymously();
+
+          const cred = await Promise.race([
+            authPromise,
+            new Promise((_, reject) => setTimeout(() => reject(new Error('Auth timeout')), 3000)),
+          ]);
+
+          this.user = cred && cred.user ? cred.user : this.auth.currentUser;
+          if (!this.user) {
+            throw new Error('No authenticated user');
+          }
+
+          this.connected = true;
+          updateSyncStatusUI(true, 'Live Sync Connected');
+          this.subscribeToRoom(state.roomCode);
+        } catch (err) {
+          this.connected = false;
+          updateSyncStatusUI(false, 'Shared State Ready');
+        }
+      },
+
+      getRoomDocRef(roomCode) {
+        const safeRoom = (roomCode || 'LAKSHAY-PARI-2027').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '-');
+        return this.db
+          .collection('artifacts')
+          .doc(this.appId)
+          .collection('public')
+          .doc('data')
+          .collection('honeymoon_rooms')
+          .doc(safeRoom);
+      },
+
+      subscribeToRoom(roomCode) {
+        if (!this.connected || !this.db || !this.user) return;
+        if (this.unsubscribeRoom) {
+          this.unsubscribeRoom();
+          this.unsubscribeRoom = null;
+        }
+
+        const roomRef = this.getRoomDocRef(roomCode);
+        this.unsubscribeRoom = roomRef.onSnapshot(
+          (snapshot) => {
+            if (!snapshot.exists) {
+              if (Object.keys(state.userItems).length > 0) {
+                roomRef
+                  .set(
+                    {
+                      roomCode,
+                      items: state.userItems,
+                      updatedAt: window.firebase.firestore.FieldValue.serverTimestamp(),
+                    },
+                    { merge: true }
+                  )
+                  .catch(() => {});
+              }
+              return;
+            }
+
+            const data = snapshot.data();
+            if (data && data.items) {
+              applyRemoteRoomItems(data.items);
+            }
+          },
+          () => {
+            this.connected = false;
+            updateSyncStatusUI(false, 'Shared State Ready');
+          }
+        );
+      },
+
+      async pushItemUpdate(roomCode, itemId, itemPayload) {
+        if (!this.connected || !this.db || !this.user) return;
+        const roomRef = this.getRoomDocRef(roomCode);
+        try {
+          await roomRef.update({
+            [`items.${itemId}`]: itemPayload,
+            updatedAt: window.firebase.firestore.FieldValue.serverTimestamp(),
+          });
+        } catch (err) {
+          try {
+            await roomRef.set(
+              {
+                roomCode,
+                items: {
+                  [itemId]: itemPayload,
+                },
+                updatedAt: window.firebase.firestore.FieldValue.serverTimestamp(),
+              },
+              { merge: true }
+            );
+          } catch (setErr) {}
+        }
+      },
+    };
+
+    // Instant Synchronous Boot
+    function bootApp() {
+      loadState();
+      renderAreaTabs();
+      renderCards();
+      updateSummaryMetrics();
+      initMap();
+      setTimeout(() => {
+        window.firebaseSyncBridge.init();
+      }, 50);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
